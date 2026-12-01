@@ -1,0 +1,49 @@
+@use '../../styles/media';
+
+.Header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky-nav);
+  background: var(--color-paper);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.Header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 72px;
+}
+
+.Header-wordmark {
+  font: var(--display-weight) var(--text-lg) / 1.1 var(--font-display);
+  letter-spacing: var(--tracking-display);
+  text-decoration: none;
+  min-width: 0;
+}
+
+.Header-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+// shortcut: the three section links hide on phones (the page is short), add a menu if sections grow.
+.Header-link {
+  display: none;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  text-decoration: none;
+  transition: background-color var(--dur-short) var(--ease-out);
+
+  &:hover {
+    background: var(--color-paper-2);
+  }
+
+  @media (--md) {
+    display: inline-block;
+  }
+}

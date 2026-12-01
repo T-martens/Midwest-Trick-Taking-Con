@@ -1,0 +1,48 @@
+@use '../../styles/media';
+
+.Activities {
+  padding-block: var(--section-gap-s) var(--section-gap);
+}
+
+.Activities-inner {
+  display: grid;
+  gap: var(--space-2xl);
+
+  @media (--md) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--gap-columns);
+  }
+}
+
+.Activities-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.Activities-item {
+  display: grid;
+  gap: var(--space-xs);
+  padding-block: var(--space-xl);
+  border-top: var(--rule-hair) solid var(--color-rule);
+
+  &:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  p {
+    color: var(--color-muted);
+  }
+
+  @media (--md) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--gap-columns);
+  }
+}
+
+.Activities-title {
+  font-size: var(--text-3xl);
+  line-height: 1;
+}

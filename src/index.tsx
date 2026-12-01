@@ -1,7 +1,10 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App';
+// global styles load before App so component styles come after them in the bundle
+import './styles/tokens.css';
+import './styles/base.css';
 import './styles/index.scss';
+import App from './App';
 
 const container = document.getElementById('root');
 if (!container) {

@@ -1,0 +1,51 @@
+@use '../../styles/media';
+
+.Details {
+  padding-block: var(--section-gap-s);
+  background: var(--color-paper-2);
+}
+
+.Details-inner {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+
+  @media (--md) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--gap-columns);
+  }
+}
+
+.Details-figure {
+  font: var(--display-weight) clamp(5rem, 13vw, 12rem) / 0.85 var(--font-display);
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.Details-text {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+}
+
+.Details-when {
+  color: var(--color-muted);
+}
+
+.Details-address {
+  font-style: normal;
+  font-weight: 700;
+  font-size: var(--text-lg);
+}
+
+.Details-link {
+  font-weight: 700;
+  text-decoration-thickness: var(--rule-bar);
+  transition: text-decoration-color var(--dur-short) var(--ease-out);
+
+  &:hover {
+    text-decoration-color: var(--color-accent);
+  }
+}

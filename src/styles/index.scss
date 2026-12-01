@@ -1,0 +1,65 @@
+@use 'media';
+
+.Button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--space-lg);
+  border: var(--rule-bar) solid var(--color-ink);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-ink);
+  font: 700 var(--text-md) / 1.25 var(--font-body);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+
+  &:hover {
+    background: var(--color-paper-2);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.Button--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+
+  &:hover {
+    background: var(--color-accent-2);
+    border-color: var(--color-accent-2);
+  }
+}
+
+.Button--onCard {
+  border-color: var(--color-card-ink);
+  color: var(--color-card-ink);
+
+  &:hover {
+    background: color-mix(in oklch, var(--color-card-ink) 8%, transparent);
+  }
+}
+
+.Footer {
+  padding-block: var(--section-gap) var(--space-2xl);
+}
+
+.Footer-inner {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.Footer-signoff {
+  font: var(--display-weight) var(--text-section) / 1 var(--font-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.Footer-from {
+  color: var(--color-muted);
+}

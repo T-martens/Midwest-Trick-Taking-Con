@@ -55,6 +55,7 @@ module.exports = (env, argv) => {
           {
             from: path.resolve(__dirname, 'public'),
             to: path.resolve(__dirname, 'dist'),
+            noErrorOnMissing: true, // public/ may hold only index.html
             globOptions: {
               // let HtmlWebpackPlugin emit index.html (don't overwrite)
               ignore: ['**/index.html'],
