@@ -7,21 +7,13 @@
 
 .Details-inner {
   display: grid;
-  gap: var(--space-xl);
+  gap: var(--space-2xl);
   align-items: center;
 
   @media (--md) {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: var(--gap-columns);
   }
-}
-
-.Details-figure {
-  font: var(--display-weight) clamp(5rem, 13vw, 12rem) / 0.85 var(--font-display);
-  letter-spacing: -0.04em;
-  font-variant-numeric: lining-nums tabular-nums;
-  overflow-wrap: break-word;
-  min-width: 0;
 }
 
 .Details-text {
@@ -34,10 +26,17 @@
   color: var(--color-muted);
 }
 
+// The address is this section's display element: the page's other sections carry
+// the date, so here the eye should land on where rather than when.
 .Details-address {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
   font-style: normal;
-  font-weight: 700;
-  font-size: var(--text-lg);
+  font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 .Details-link {

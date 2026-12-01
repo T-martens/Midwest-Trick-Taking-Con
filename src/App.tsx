@@ -4,6 +4,7 @@ import Hero from './components/Hero/Hero';
 import Activities from './components/Activities/Activities';
 import Details from './components/Details/Details';
 import Hotel from './components/Hotel/Hotel';
+import Footer from './components/Footer/Footer';
 
 const App: React.FC = () => (
   <>
@@ -14,12 +15,7 @@ const App: React.FC = () => (
       <Details />
       <Hotel />
     </main>
-    <footer className="Footer">
-      <div className="Footer-inner container">
-        <p className="Footer-signoff">See you at the table.</p>
-        <p className="Footer-from">The Midwest Trick Taking Con crew, Minneapolis, July 2027</p>
-      </div>
-    </footer>
+    <Footer />
   </>
 );
 

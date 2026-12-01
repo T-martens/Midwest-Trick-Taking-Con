@@ -1,0 +1,77 @@
+@use '../../styles/media';
+
+.Footer {
+  padding-block: var(--section-gap) var(--space-2xl);
+}
+
+.Footer-inner {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.Footer-close {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-xl);
+  padding-bottom: var(--space-2xl);
+  margin-bottom: var(--space-xl);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.Footer-facts {
+  display: grid;
+  gap: var(--space-lg);
+  width: 100%;
+  margin: 0;
+
+  @media (--md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap-columns);
+  }
+}
+
+.Footer-fact {
+  display: grid;
+  gap: var(--space-2xs);
+  align-content: start;
+
+  dt {
+    font-weight: 700;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+}
+
+.Footer-link {
+  font-weight: 700;
+  text-decoration-thickness: var(--rule-bar);
+  transition: text-decoration-color var(--dur-short) var(--ease-out);
+
+  &:hover {
+    text-decoration-color: var(--color-accent);
+  }
+}
+
+// Matches the Hotel section's unconfirmed-fact treatment.
+.Footer-fill {
+  padding: 0 0.25em;
+  border: var(--rule-hair) dashed color-mix(in oklch, var(--color-muted) 70%, transparent);
+  border-radius: 3px;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.Footer-signoff {
+  font: var(--display-weight) var(--text-section) / 1 var(--font-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.Footer-from {
+  color: var(--color-muted);
+}

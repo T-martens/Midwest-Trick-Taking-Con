@@ -42,6 +42,22 @@
   }
 }
 
+.Activities-body {
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: start;
+}
+
+.Activities-link {
+  font-weight: 700;
+  text-decoration-thickness: var(--rule-bar);
+  transition: text-decoration-color var(--dur-short) var(--ease-out);
+
+  &:hover {
+    text-decoration-color: var(--color-accent);
+  }
+}
+
 .Activities-title {
   font-size: var(--text-3xl);
   line-height: 1;

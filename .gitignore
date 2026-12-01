@@ -2,3 +2,11 @@ node_modules
 dist
 .vscode
 CLAUDE.md
+
+# macOS
+.DS_Store
+
+# Design tool state: caches, local config and session journals, all regenerable.
+# DESIGN.md and PRODUCT.md live at the repo root and are tracked.
+.hallmark/
+.impeccable/

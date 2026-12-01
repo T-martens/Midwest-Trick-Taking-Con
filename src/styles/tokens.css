@@ -2,7 +2,7 @@
  * hero: Counter · nav: sticky edge-aligned bar carrying Register (swapped from banner over a retracting bar: no scroll script for a five-section page) · footer: letter close · imagery: none · signature: the dates and address dealt onto one navy card on an off-white page
  * posture: restrained · surface: off-white paper, navy ink, light blue signal
  * palette retheme (not a Hallmark run): Squeeze's green and peach replaced with the Minnesota state flag's dark navy and light blue at the user's request; structure, type and spacing unchanged */
-/* Hallmark · pre-emit critique: P3 H4 E4 S4 R5 V4 · weakest: P, an info page argues little; leaned on the felt-table material and the huge 23 to 25 figure instead of copy */
+/* Hallmark · pre-emit critique: P3 H4 E4 S4 R5 V4 · weakest: P, an info page argues little; leaned on the dealt navy card and the huge 23 to 25 figure instead of copy */
 :root {
   color-scheme: light;
   --space-3xs: 2px;
@@ -60,7 +60,8 @@
   --color-accent: oklch(81% 0.078 230);
   --color-accent-2: oklch(72% 0.095 235);
   --color-accent-ink: oklch(25.1% 0.092 272);
-  --color-focus: oklch(58% 0.16 245);
+  /* Dark enough to clear 3:1 (WCAG 2.2 SC 1.4.11) against paper-3, the deepest band. */
+  --color-focus: oklch(53% 0.17 252);
   --color-card: oklch(25.1% 0.092 272);
   --color-card-ink: oklch(99% 0.005 250);
   --font-display: 'Gabarito', ui-sans-serif, system-ui, sans-serif;

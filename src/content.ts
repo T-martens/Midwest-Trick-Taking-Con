@@ -5,13 +5,17 @@ export const content = {
   dates: {
     label: 'July 23 to 25, 2027',
     days: 'Friday to Sunday',
-    start: '2027-07-23 16:00:00',
-    end: '2027-07-25 16:00:00',
+    // ISO 8601 requires the T separator; a space is valid HTML but third-party
+    // calendar and rich-result parsers reject it.
+    start: '2027-07-23T16:00:00',
+    end: '2027-07-25T16:00:00',
   },
   venue: {
     street: '7800 Normandale Blvd',
     city: 'Minneapolis, MN 55439',
   },
+  price: '$40 for the weekend',
+  contactEmail: 'midwesttricktaking@gmail.com',
   registrationUrl: '', // TODO: Google Form link
   hotel: {
     name: 'DoubleTree by Hilton Hotel Bloomington - Minneapolis South',
@@ -24,16 +28,20 @@ export const content = {
   activities: [
     {
       title: 'Open play',
-      description: 'Bring a game or borrow one from the library, then find a table.',
+      description:
+        'Nokosu Dice, 3 Tricky Pigs, Bid Coin, Quashars, Rebel Princess, and more than 550 others in the library. Bring a game or borrow one, then find a table.',
       link: 'https://boardgamegeek.com/geeklist/378447/midwest-trick-taking-con-library', // this is the BGG Geeklist for the library, which is a curated list of games that will be available to play at the con
+      linkLabel: 'See the library on BoardGameGeek',
+    },
+    // Teaching sits second on purpose: PRODUCT.md says newcomers must not have to
+    // read past the competitive track to find out that someone will teach them.
+    {
+      title: 'Teaching sessions',
+      description: 'Sit down with someone who knows the game and learn it in one hand.',
     },
     {
       title: 'Tournaments',
       description: 'Organized competitive events running through the weekend.',
-    },
-    {
-      title: 'Teaching sessions',
-      description: 'Sit down with someone who knows the game and learn it in one hand.',
     },
   ],
 };
@@ -48,3 +56,30 @@ export const registerHref = content.registrationUrl || '#details';
 // Off-site links open in a new tab; in-page anchors don't.
 export const linkProps = (href: string) =>
   href.startsWith('http') ? { href, target: '_blank', rel: 'noopener noreferrer' } : { href };
+
+export const mailtoHref = content.contactEmail ? `mailto:${content.contactEmail}` : '';
+
+// An all-day 3-day event, served as a data URI so the static site needs no backend.
+// DTEND is exclusive in RFC 5545, so it is the day after the last day.
+const icsDay = (iso: string, plusDays = 0) => {
+  const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + plusDays);
+  return d.toISOString().slice(0, 10).replace(/-/g, '');
+};
+
+const icsFile = [
+  'BEGIN:VCALENDAR',
+  'VERSION:2.0',
+  'PRODID:-//Midwest Trick Taking Con//EN',
+  'BEGIN:VEVENT',
+  'UID:midwest-trick-taking-con-2027@midwesttricktaking.com',
+  'DTSTAMP:20261201T000000Z',
+  `DTSTART;VALUE=DATE:${icsDay(content.dates.start)}`,
+  `DTEND;VALUE=DATE:${icsDay(content.dates.end, 1)}`,
+  `SUMMARY:${content.name}`,
+  `LOCATION:${content.venue.street}, ${content.venue.city}`,
+  'END:VEVENT',
+  'END:VCALENDAR',
+].join('\r\n');
+
+export const calendarHref = `data:text/calendar;charset=utf-8,${encodeURIComponent(icsFile)}`;

@@ -29,6 +29,10 @@ const Hero: React.FC = () => (
             <dd className="Hero-fact">{content.venue.street}</dd>
             <dd>{content.venue.city}</dd>
           </div>
+          <div>
+            <dt>Badge</dt>
+            <dd className="Hero-fact">{content.price}</dd>
+          </div>
         </dl>
         <div className="Hero-actions">
           <a className="Button Button--primary" {...linkProps(registerHref)}>

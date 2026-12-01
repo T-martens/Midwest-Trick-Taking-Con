@@ -45,21 +45,3 @@
     background: color-mix(in oklch, var(--color-card-ink) 8%, transparent);
   }
 }
-
-.Footer {
-  padding-block: var(--section-gap) var(--space-2xl);
-}
-
-.Footer-inner {
-  display: grid;
-  gap: var(--space-md);
-}
-
-.Footer-signoff {
-  font: var(--display-weight) var(--text-section) / 1 var(--font-display);
-  letter-spacing: var(--tracking-display);
-}
-
-.Footer-from {
-  color: var(--color-muted);
-}
