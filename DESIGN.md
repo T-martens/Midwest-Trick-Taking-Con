@@ -277,11 +277,12 @@ A single centered container at 1440px max with a 64px gutter, collapsing to 24px
 60rem. Below it, every section is a single column; above it, each section picks an asymmetric
 two-column split.
 
-The splits are deliberate and never equal: Hero 6/5, About 7/5 (heading left, prose right),
-Activities 4/8 and Travel 4/8 (heading left, ruled rows right). Each uses `minmax(0, Nfr)` so long
-words can't blow out a track. Activities and Travel share their split on purpose: both are a
-heading beside a list of rows, and they take that geometry from one shared `.RowsSection` class so
-their row columns line up edge to edge down the page.
+The splits are deliberate and never equal: the Hero runs 6/5, and every section below it runs 4/8,
+heading left and content right. Each uses `minmax(0, Nfr)` so long words can't blow out a track.
+About, Activities and Travel take that geometry from one shared `.SectionSplit` class, so their
+content columns begin on the same vertical line all the way down the page. The Hero keeps its own
+ratio and a wider gap because it is the one composition that is text beside an object rather than
+a heading beside its content.
 
 Vertical rhythm is carried by section-gap tokens rather than per-section padding: every section
 below the hero takes 120px top and bottom on desktop, stepping down to 80px below 60rem and 56px
@@ -296,7 +297,8 @@ of the sticky header.
 
 **The Asymmetric Column Rule.** Two-column sections never split 50/50. Pick a 6/5, 7/5, 5/7, or 4/8
 ratio so the eye has a dominant side. Two sections may share a ratio when they share a pattern —
-Activities and Travel both run 4/8 so their rows align — but a ratio is never chosen at random.
+every section below the hero runs 4/8 so their content aligns — but a ratio is never chosen at
+random, and a lone section on its own ratio needs a reason.
 
 **The One Breakpoint Rule.** 60rem is the only breakpoint for layout changes. If a component needs a
 second one, the component is too complicated. The one allowed exception is 40rem, where global
@@ -426,7 +428,7 @@ splits into two baseline-aligned columns: 2fr/5fr for labels and values, 1fr/1fr
 description. Labels are Manrope 700 at 0.875rem in Muted Blue-Grey; values are Gabarito 800. This is
 how the system presents any set of facts — not a table, not cards.
 
-The row pair sits inside `.RowsSection`, a 4/8 grid that puts the section heading on the left and
+The row pair sits inside `.SectionSplit`, a 4/8 grid that puts the section heading on the left and
 the rows on the right, shared so every section built from rows aligns with every other.
 
 ### Placeholder Fill (signature)
@@ -448,7 +450,7 @@ button: 16px radius, 48px height, 2px navy border, Focus Blue ring.
 - **Do** keep the navy card the only dark surface on a screen, and keep its shadow to itself.
 - **Do** reach for a hairline rule and a paper tint before reaching for a box, a border, or a shadow.
 - **Do** set every date, rate, and street number in Gabarito 800 with tabular lining numerals.
-- **Do** build any new list of facts from `.Rows` / `.Rows-item` inside `.RowsSection`, so it
+- **Do** build any new list of facts from `.Rows` / `.Rows-item` inside `.SectionSplit`, so it
   inherits the rhythm and lines up with the lists already on the page.
 - **Do** split two-column sections asymmetrically (6/5, 7/5, 5/7, 4/8) with `minmax(0, Nfr)` tracks.
 - **Do** hold 120px or more of vertical space between sections on desktop.

@@ -15,9 +15,9 @@ export const content = {
     city: 'Minneapolis, MN 55439',
   },
   about: {
-    title: 'Most conventions give trick-taking a corner',
+    title: 'Nothing but trick-taking',
     body: [
-      'This one gives it the whole weekend. From Friday afternoon to Sunday afternoon, every game in the room is a trick-taker: the oldest and deepest family in cards, played by people who came for exactly that.',
+      'Most conventions give the genre a corner. This one gives it the whole weekend. From Friday afternoon to Sunday afternoon, every game in the room is a trick-taker: the oldest and deepest family in cards, played by people who came for exactly that.',
       'It is also the first one. A small crew, one hotel, three days. Bring a game, borrow one of the 550 in the library, or sit down with someone who will teach you a new one in a single hand.',
     ],
   },

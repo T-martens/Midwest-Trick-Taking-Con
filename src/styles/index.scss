@@ -37,9 +37,9 @@
   }
 }
 
-// A section heading beside its ruled rows. Shared so the sections that use it
-// line up with each other: same heading column, same row width.
-.RowsSection {
+// A section heading beside its content. Shared by About, Activities and Travel so
+// all three start their content on the same vertical line.
+.SectionSplit {
   display: grid;
   gap: var(--space-2xl);
 

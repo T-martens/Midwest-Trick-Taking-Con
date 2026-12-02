@@ -4,7 +4,7 @@ import './About.scss';
 
 const About: React.FC = () => (
   <section className="About" id="about" aria-labelledby="about-title">
-    <div className="About-inner container">
+    <div className="SectionSplit container">
       <h2 id="about-title" className="About-title">
         {content.about.title}
       </h2>

@@ -4,7 +4,7 @@ import './Activities.scss';
 
 const Activities: React.FC = () => (
   <section className="Activities" id="activities" aria-labelledby="activities-title">
-    <div className="RowsSection container">
+    <div className="SectionSplit container">
       <h2 id="activities-title">How you&rsquo;ll spend the weekend</h2>
       <ul className="Rows">
         {content.activities.map((activity) => (

@@ -11,7 +11,7 @@ const Hotel: React.FC = () => {
 
   return (
     <section className="Hotel" id="travel" aria-labelledby="travel-title">
-      <div className="RowsSection container">
+      <div className="SectionSplit container">
         <div className="Hotel-head">
           <h2 id="travel-title">Getting there and staying</h2>
           {shuttle && <p className="Hotel-blurb">{shuttle}</p>}
