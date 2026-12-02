@@ -14,33 +14,35 @@ const Hero: React.FC = () => (
         </p>
       </div>
 
-      <div className="Hero-card">
-        <dl className="Hero-facts">
-          <div>
-            <dt>When</dt>
-            <dd className="Hero-fact">
-              <time dateTime={content.dates.start}>July 23</time> to{' '}
-              <time dateTime={content.dates.end}>25</time>
-            </dd>
-            <dd>{content.dates.days}, 2027</dd>
+      <div className="Hero-hand">
+        <div className="Hero-card">
+          <dl className="Hero-facts">
+            <div>
+              <dt>When</dt>
+              <dd className="Hero-fact">
+                <time dateTime={content.dates.start}>July 23</time> to{' '}
+                <time dateTime={content.dates.end}>25</time>
+              </dd>
+              <dd>{content.dates.days}, 2027</dd>
+            </div>
+            <div>
+              <dt>Where</dt>
+              <dd className="Hero-fact">{content.venue.street}</dd>
+              <dd>{content.venue.city}</dd>
+            </div>
+            <div>
+              <dt>Badge</dt>
+              <dd className="Hero-fact">{content.price}</dd>
+            </div>
+          </dl>
+          <div className="Hero-actions">
+            <a className="Button Button--primary" {...linkProps(registerHref)}>
+              Register
+            </a>
+            <a className="Button Button--onCard" href="#travel">
+              Book the hotel
+            </a>
           </div>
-          <div>
-            <dt>Where</dt>
-            <dd className="Hero-fact">{content.venue.street}</dd>
-            <dd>{content.venue.city}</dd>
-          </div>
-          <div>
-            <dt>Badge</dt>
-            <dd className="Hero-fact">{content.price}</dd>
-          </div>
-        </dl>
-        <div className="Hero-actions">
-          <a className="Button Button--primary" {...linkProps(registerHref)}>
-            Register
-          </a>
-          <a className="Button Button--onCard" href="#hotel">
-            Book the hotel
-          </a>
         </div>
       </div>
     </div>

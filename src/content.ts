@@ -14,6 +14,13 @@ export const content = {
     street: '7800 Normandale Blvd',
     city: 'Minneapolis, MN 55439',
   },
+  about: {
+    title: 'Most conventions give trick-taking a corner',
+    body: [
+      'This one gives it the whole weekend. From Friday afternoon to Sunday afternoon, every game in the room is a trick-taker: the oldest and deepest family in cards, played by people who came for exactly that.',
+      'It is also the first one. A small crew, one hotel, three days. Bring a game, borrow one of the 550 in the library, or sit down with someone who will teach you a new one in a single hand.',
+    ],
+  },
   price: '$40 for the weekend',
   contactEmail: 'midwesttricktaking@gmail.com',
   registrationUrl: '', // TODO: Google Form link
@@ -23,7 +30,7 @@ export const content = {
     bookBy: 'July 5, 2027',
     shuttle: 'The hotel runs a shuttle between MSP airport and the front door.',
     blockUrl:
-      'https://links.h6.hilton.com/f/a/oZMVaepzZm1KrrVjaPB8xQ~~/AAQRxRA~/-mX3WhPck4IGBL2aUJFhybO2Cl8t5KFSM9J29HeLtRgt7tcRxDAhZsoSImVGYxb4sYzfDjKujf3i3M0-nJGvQuDG8N0Gl6tzZrNbp1Mc5wTAafu0T5OQ4B1voikd03FNcIFuGdlYnxIA28etFWv3TkCeH2XwItyNpRxn_A-jNjZJ3oCIDEj0LCEJd8gG7A3-', // TODO: room block reservation link
+      'https://links.h6.hilton.com/f/a/oZMVaepzZm1KrrVjaPB8xQ~~/AAQRxRA~/-mX3WhPck4IGBL2aUJFhybO2Cl8t5KFSM9J29HeLtRgt7tcRxDAhZsoSImVGYxb4sYzfDjKujf3i3M0-nJGvQuDG8N0Gl6tzZrNbp1Mc5wTAafu0T5OQ4B1voikd03FNcIFuGdlYnxIA28etFWv3TkCeH2XwItyNpRxn_A-jNjZJ3oCIDEj0LCEJd8gG7A3-',
   },
   activities: [
     {
@@ -50,8 +57,8 @@ export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encode
   `${content.venue.street}, ${content.venue.city}`
 )}`;
 
-// Until the Google Form exists, Register points at the dates and location on this page.
-export const registerHref = content.registrationUrl || '#details';
+// Until the Google Form exists, Register points at the first section on the page.
+export const registerHref = content.registrationUrl || '#about';
 
 // Off-site links open in a new tab; in-page anchors don't.
 export const linkProps = (href: string) =>

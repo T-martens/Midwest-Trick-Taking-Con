@@ -9,14 +9,14 @@ const Header: React.FC = () => (
         {content.name}
       </a>
       <nav className="Header-nav" aria-label="Main">
+        <a className="Header-link" href="#about">
+          About
+        </a>
         <a className="Header-link" href="#activities">
           Activities
         </a>
-        <a className="Header-link" href="#details">
-          Location
-        </a>
-        <a className="Header-link" href="#hotel">
-          Hotel
+        <a className="Header-link" href="#travel">
+          Travel
         </a>
         <a className="Button" {...linkProps(registerHref)}>
           Register

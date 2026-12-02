@@ -1,0 +1,28 @@
+@use '../../styles/media';
+
+.About {
+  padding-block: var(--section-gap-s);
+  background: var(--color-paper-2);
+}
+
+.About-inner {
+  display: grid;
+  gap: var(--space-2xl);
+  align-items: start;
+
+  @media (--md) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--gap-columns);
+  }
+}
+
+.About-title {
+  // Wide enough that "trick-taking" is never split at its own hyphen.
+  max-width: 22ch;
+}
+
+.About-body {
+  display: grid;
+  gap: var(--space-lg);
+  color: var(--color-muted);
+}

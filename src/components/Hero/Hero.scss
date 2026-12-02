@@ -30,7 +30,53 @@
   color: var(--color-muted);
 }
 
+// The dealt hand: two cards angled behind the navy one, pivoting from the bottom
+// the way a held hand fans. Pseudo-elements, so they add no nodes and stay out of
+// the accessibility tree. They take paper tints, never navy, and cast no shadow:
+// the navy card remains the only dark surface and the only shadow on the page.
+.Hero-hand {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
+    transform-origin: bottom center;
+  }
+
+  // Stacked layout: a squared-off deck. A rotated fan is wrong here because its
+  // peek is sin(angle) x card height, and the stacked card runs from tall and
+  // narrow on a phone to short and wide on a tablet, so one angle cannot read
+  // on both without overflowing the gutter. A fixed offset reads the same at
+  // every width.
+  &::before {
+    background: var(--color-paper-2);
+    transform: translate(-10px, -18px);
+  }
+
+  &::after {
+    background: var(--color-paper-3);
+    transform: translate(-5px, -9px);
+  }
+
+  // Side by side: the card's proportions are stable, so it can fan properly.
+  @media (--md) {
+    &::before {
+      transform: rotate(-7deg);
+    }
+
+    &::after {
+      transform: rotate(-3.5deg);
+    }
+  }
+}
+
 .Hero-card {
+  position: relative;
+  z-index: var(--z-raised); // above .Hero-hand's ::after, which paints after children
   padding: var(--space-xl);
   border-radius: var(--radius-card);
   background: var(--color-card);

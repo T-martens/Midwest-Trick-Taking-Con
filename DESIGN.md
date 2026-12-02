@@ -1,6 +1,6 @@
 ---
 name: Midwest Trick Taking Con
-description: Off-white paper, one navy card dealt onto it, Minnesota-flag blues and hairline rules.
+description: Off-white paper, a hand of cards dealt onto it, Minnesota-flag blues and hairline rules.
 colors:
   paper: "oklch(97.9% 0.006 271)"
   paper-2: "oklch(95.3% 0.011 252)"
@@ -12,7 +12,7 @@ colors:
   accent: "oklch(81% 0.078 230)"
   accent-2: "oklch(72% 0.095 235)"
   accent-ink: "oklch(25.1% 0.092 272)"
-  focus: "oklch(58% 0.16 245)"
+  focus: "oklch(53% 0.17 252)"
   card: "oklch(25.1% 0.092 272)"
   card-ink: "oklch(99% 0.005 250)"
   error: "oklch(52% 0.19 27)"
@@ -24,13 +24,6 @@ typography:
     fontWeight: 800
     lineHeight: 1.05
     letterSpacing: "-0.025em"
-  figure:
-    fontFamily: "Gabarito, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(5rem, 13vw, 12rem)"
-    fontWeight: 800
-    lineHeight: 0.85
-    letterSpacing: "-0.04em"
-    fontFeature: "lining-nums tabular-nums"
   headline:
     fontFamily: "Gabarito, ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(2rem, 2.5vw + 1rem, 3.5rem)"
@@ -74,6 +67,7 @@ rounded:
   card: "24px"
   control: "16px"
   pill: "999px"
+  placeholder: "3px"
 spacing:
   3xs: "2px"
   2xs: "4px"
@@ -115,13 +109,24 @@ components:
     textColor: "{colors.card-ink}"
     rounded: "{rounded.card}"
     padding: "40px"
+  card-behind:
+    backgroundColor: "{colors.paper-2}"
+    rounded: "{rounded.card}"
+  link:
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
   nav-link:
     textColor: "{colors.ink}"
     typography: "{typography.label}"
     rounded: "{rounded.pill}"
     padding: "8px 16px"
+    height: "44px"
   nav-link-hover:
     backgroundColor: "{colors.paper-2}"
+  placeholder-fill:
+    textColor: "{colors.muted}"
+    rounded: "{rounded.placeholder}"
+    padding: "0 0.25em"
 ---
 
 # Design System: Midwest Trick Taking Con
@@ -131,10 +136,11 @@ components:
 **Creative North Star: "The Dealt Hand"**
 
 Facts arrive as cards dealt onto a table. The page is pale, cool, almost empty paper; onto it the
-system lays down a single deep navy rectangle that carries the two things a traveller needs — when
-and where — in numerals large enough to read across a room. Every section after it deals another
-hand: a ruled list of activities, an enormous date figure, a row of hotel facts. Nothing floats,
-nothing glows, nothing is decorated. The composition is the content, placed.
+system lays down a hand of cards — two tinted backs fanned behind a single deep navy face that
+carries what a traveller needs: when, where, and what it costs, in numerals large enough to read
+across a room. Every section after it deals another hand: a ruled list of activities, a ruled list
+of travel facts. Nothing floats, nothing glows, nothing is decorated. The composition is the
+content, placed.
 
 The register is restrained and plainspoken, which is what makes the one navy card land. Type does
 the work: two families, one heavy display weight for anything factual or numeric, one calm body
@@ -146,9 +152,9 @@ flag's navy and light blue, which is why the site reads as a place before it rea
 This system currently carries **no imagery**: no event photographs, no illustrations, no
 card-suit graphics. A logo mark (the "cherry die") is in progress and already referenced by the
 favicon and social previews, so identity art is coming — but nothing should be invented to stand in
-for it meanwhile. The large numeral and the navy card are the visual interest. Anything added in
-place of a photo must be type, rule, or surface, and when the mark arrives it enters as identity,
-not as decoration sprinkled through the page.
+for it meanwhile. The dealt hand in the hero and the navy card at its face are the visual interest.
+Anything added in place of a photo must be type, rule, or surface, and when the mark arrives it
+enters as identity, not as decoration sprinkled through the page.
 
 **Key Characteristics:**
 
@@ -158,7 +164,7 @@ not as decoration sprinkled through the page.
 - Hairline rules instead of boxes; asymmetric two-column sections, never 50/50
 - A single soft shadow, spent entirely on the one navy card
 - One breakpoint (60rem); everything below it is a single column
-- Generous vertical silence between sections (120–176px desktop)
+- Generous vertical silence between sections (120px desktop minimum)
 
 ## Colors
 
@@ -188,28 +194,31 @@ spatial work.
 
 - **Cool Off-White** (`paper`): The page. Also the sticky header's background, so the header
   disappears into the page and is held only by its hairline bottom rule.
-- **Tinted Off-White** (`paper-2`): The second surface step. Backgrounds the Details section and
-  the hover state of outline buttons and nav links.
+- **Tinted Off-White** (`paper-2`): The second surface step. Backgrounds the About section, the
+  rearmost card in the hero's dealt hand, and the hover state of outline buttons and nav links.
 - **Soft Blue-Grey** (`paper-3`): The third and deepest paper step, noticeably blue. Backgrounds the
-  Hotel section, which is how the page signals "this part is logistics" without a border or a
-  heading change.
-- **Muted Blue-Grey** (`muted`): Secondary prose — the hero lead, activity descriptions, the hotel
+  Travel section and the middle card of the dealt hand. On the page it signals "this part is
+  logistics" without a border or a heading change.
+- **Muted Blue-Grey** (`muted`): Secondary prose — the hero lead, activity descriptions, the travel
   blurb, row labels, and placeholder text. Never used for a heading.
-- **Overcast Rule** (`rule`): Hairline dividers between list rows and under the sticky header. This
-  is the system's box substitute.
+- **Overcast Rule** (`rule`): Hairline dividers between list rows, the outline on the fanned cards,
+  and the line under the sticky header. This is the system's box substitute.
 - **Near-White** (`card-ink`): Text on the navy card, and the color its focus rings switch to.
 
 ### Utility
 
 - **Focus Blue** (`focus`): The global `:focus-visible` outline, 2px with a 2px offset. Deliberately
-  more saturated than the accent so it reads as system chrome, not decoration.
+  more saturated than the accent so it reads as system chrome, not decoration. Its lightness is set
+  by the deepest paper it must survive: it clears 3:1 against `paper-3`, the Travel band, which is
+  the binding case.
 - **Error Red** (`error`) / **Success Green** (`success`): Declared, unused. No form exists yet.
 
 ### Named Rules
 
 **The One Dealt Card Rule.** Deep navy as a *surface* appears exactly once per screen — the Hero
-fact card. Sections differentiate themselves with paper tints, never by going dark. A second navy
-block on the page breaks the metaphor and the hierarchy at the same time.
+fact card. The cards fanned behind it are paper tints, not navy. Sections differentiate themselves
+with paper tints, never by going dark. A second navy block on the page breaks the metaphor and the
+hierarchy at the same time.
 
 **The Signal Blue Rule.** Pale sky blue means "you can act here." It fills the primary button and
 tints text-link underlines on hover. It is never a background, never a heading color, never body text, and
@@ -227,22 +236,22 @@ never decorative.
 **Character:** Gabarito at 800 is wide, geometric, and slightly jovial; tightened to -0.025em it
 reads as confident signage rather than a headline. Manrope beneath it is neutral, generously
 spaced, and recedes. The pairing is friendly without being cute — exactly the register of an event
-run by enthusiasts rather than a company. `font-synthesis: none` is set, so no weight is ever faked.
+run by enthusiasts rather than a company. `font-synthesis: none` is set on both the body and the
+headings, and `body` declares weight 500 explicitly, so no weight is ever faked or inherited at 400.
 
 ### Hierarchy
 
 - **Display** (Gabarito 800, `clamp(2.75rem, 5vw + 1rem, 5.25rem)`, lh 1.05, -0.025em): The h1 only.
   Capped at 20ch, hero-capped tighter at 14ch so it breaks into a stack of short lines.
-- **Figure** (Gabarito 800, `clamp(5rem, 13vw, 12rem)`, lh 0.85, -0.04em, tabular): The one enormous
-  numeral — "23 to 25" in the Details section. A typographic illustration standing in for an image.
-  At most one per page, and it must be `aria-hidden` when it restates adjacent text.
 - **Headline** (Gabarito 800, `clamp(2rem, 2.5vw + 1rem, 3.5rem)`, lh 1.05): Section h2s. Capped at
   30ch and `text-wrap: balance`.
-- **Fact** (Gabarito 800, 2.441rem, lh 1.05, tabular): Values on the navy card — the date, the street.
-  Display type used as data, which is the system's signature move.
+- **Fact** (Gabarito 800, 2.441rem, lh 1.05, tabular): Display type used as data, which is the
+  system's signature move. It appears on the navy card (the date, the street, the badge price) and
+  on exactly one row elsewhere: the hotel's book-by date, which is the only fact on the page with a
+  deadline before the event.
 - **Title** (Gabarito 800, `clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem)`, lh 1.2): The h3 default,
-  capped at 40ch. Activity titles deliberately override this upward to 2.441rem at lh 1 so the
-  list reads as a set of announcements rather than subheads.
+  capped at 40ch. It sets the values in the Travel rows. Activity titles deliberately override it
+  upward to 2.441rem at lh 1 so the list reads as a set of announcements rather than subheads.
 - **Lead** (Manrope 500, `clamp(1.125rem, 0.35vw + 1rem, 1.375rem)`, lh 1.45, max 52ch): One
   sentence under a heading. Always `muted`, never `ink`.
 - **Body** (Manrope 500, 1rem, lh 1.55, max 65ch on unclassed paragraphs): Everything read in
@@ -268,13 +277,16 @@ A single centered container at 1440px max with a 64px gutter, collapsing to 24px
 60rem. Below it, every section is a single column; above it, each section picks an asymmetric
 two-column split.
 
-The splits are deliberate and never equal: Hero 6/5, Details 7/5, Activities 4/8 (heading left,
-list right), Hotel 5/7. Each uses `minmax(0, Nfr)` so long words can't blow out a track.
+The splits are deliberate and never equal: Hero 6/5, About 7/5 (heading left, prose right),
+Activities 4/8 and Travel 4/8 (heading left, ruled rows right). Each uses `minmax(0, Nfr)` so long
+words can't blow out a track. Activities and Travel share their split on purpose: both are a
+heading beside a list of rows, and they take that geometry from one shared `.RowsSection` class so
+their row columns line up edge to edge down the page.
 
-Vertical rhythm is carried by three section-gap tokens rather than per-section padding: 120px,
-144px, and 176px on desktop, stepping down to 80/96/120 below 60rem and 56/72/96 below 40rem.
-Within a section, spacing comes from the 2px–144px scale, with 64px (`2xl`) as the standard gap
-between a heading block and its content and 24px (`lg`) as the standard gap inside one.
+Vertical rhythm is carried by section-gap tokens rather than per-section padding: every section
+below the hero takes 120px top and bottom on desktop, stepping down to 80px below 60rem and 56px
+below 40rem. Within a section, spacing comes from the 2px–144px scale, with 64px (`2xl`) as the
+standard gap between a heading block and its content and 24px (`lg`) as the standard gap inside one.
 
 The Hero claims `100dvh - 72px` (the full viewport minus the sticky header) above 60rem, and
 collapses to simple block padding below it. `scroll-padding-top` on `html` keeps anchor jumps clear
@@ -283,7 +295,8 @@ of the sticky header.
 ### Named Rules
 
 **The Asymmetric Column Rule.** Two-column sections never split 50/50. Pick a 6/5, 7/5, 5/7, or 4/8
-ratio so the eye has a dominant side.
+ratio so the eye has a dominant side. Two sections may share a ratio when they share a pattern —
+Activities and Travel both run 4/8 so their rows align — but a ratio is never chosen at random.
 
 **The One Breakpoint Rule.** 60rem is the only breakpoint for layout changes. If a component needs a
 second one, the component is too complicated. The one allowed exception is 40rem, where global
@@ -301,6 +314,9 @@ There is exactly one shadow token, and it belongs to exactly one element. `--sha
 (`0 14px 32px -16px oklch(22% 0.06 268 / 0.5)`) is a soft, tinted, downward-offset shadow with a
 negative spread — it reads as a card resting on a table rather than a panel hovering over a UI. Its
 color is a navy, not black, so it tints the paper rather than greying it.
+
+The cards fanned behind the hero card are the test case for this rule and they pass it: they carry a
+hairline outline and a paper tint, and no shadow at all. Only the face of the hand is lifted.
 
 ### Shadow Vocabulary
 
@@ -324,9 +340,14 @@ but still clearly rectangular, while the one pill shape marks navigation as a di
 thing from the buttons beside it.
 
 Borders come in two weights and do two different jobs. The hairline (1px, `rule`) is a divider: it
-separates list rows and pins the sticky header to the page. The bar (2px) is a boundary: it draws
-outline button borders, thickens inline text-link underlines, and splits the navy card's actions
-from its facts using a 15% mix of the card's own ink rather than a fixed color.
+separates list rows, outlines the fanned cards, and pins the sticky header to the page. The bar
+(2px) is a boundary: it draws outline button borders, thickens inline text-link underlines, and
+splits the navy card's actions from its facts using a 15% mix of the card's own ink rather than a
+fixed color.
+
+Rotation enters in exactly one place. The two cards behind the hero card are turned a few degrees
+about their bottom edge, the way a held hand fans; below 60rem they square up into a plain offset
+stack, because a rotated peek scales with card height and the stacked card is a different shape.
 
 One non-rectangular form exists: the dashed placeholder (`Hotel-fill`), a 1px dashed border at 3px
 radius around to-be-announced text. Its sharp small radius is intentional — it must not look like a
@@ -349,7 +370,7 @@ emphasize it. Never use a 1px border to outline a control or a 2px rule between 
   `white-space: nowrap`, laid out as `inline-flex` so icons and text would center automatically.
 - **Type:** Manrope 700 at 1rem, line-height 1.25. Not uppercase, not tracked.
 - **Outline (default):** Transparent fill, 2px Deep Flag Navy border, navy text. The workhorse —
-  the header's Register, the hotel's Reserve a room.
+  the header's Register, Travel's Reserve a room, the footer's Add to calendar.
 - **Primary:** Pale Sky Blue fill, matching Pale Sky Blue border, Deep Flag Navy text. Used once per
   page, on the single most important action.
 - **On-card:** Transparent fill with a Near-White border and text, for use on the navy card. Its
@@ -358,6 +379,14 @@ emphasize it. Never use a 1px border to outline a control or a 2px rule between 
   fill together); on-card gains its faint ink wash. 120ms, `cubic-bezier(0.16, 1, 0.3, 1)`.
 - **Active:** `transform: scale(0.97)` on every variant — a press, not a lift.
 - **Focus:** The global 2px Focus Blue ring at 2px offset, switching to Near-White inside the card.
+
+### Inline Text Link (`.Link`)
+
+One shared class, used by the activities list, the Travel directions link, and the footer's contact
+address. Manrope 700 at the surrounding size, underlined by default at 2px with the text's own
+color, the underline turning Pale Sky Blue on hover over 220ms. It never becomes a button and never
+loses its underline. When it sits inside a row whose values are Gabarito, it resets to the body face
+at body size so it reads as a link rather than another value.
 
 ### Cards / Containers
 
@@ -373,18 +402,32 @@ emphasize it. Never use a 1px border to outline a control or a 2px rule between 
 - **Style:** A sticky, edge-aligned bar on the page's own background color, 72px minimum height,
   held to the page by a single hairline bottom rule. Wordmark left (Gabarito 800 at 1.25rem),
   links and the Register button right.
-- **Links:** Manrope 700 at 0.875rem in a 999px pill with 8px/16px padding, no underline. Hover
-  fills the pill with Tinted Off-White over 220ms.
+- **Links:** Manrope 700 at 0.875rem in a 999px pill with 8px/16px padding and a 44px minimum
+  height, no underline. Hover fills the pill with Tinted Off-White over 220ms.
 - **Mobile:** Section links are hidden below 60rem; only the wordmark and the Register button remain.
   This is a deliberate shortcut for a five-section page — a real menu is owed if sections grow.
 
+### The Dealt Hand (signature)
+
+The hero's fact card is the face of a hand, not a lone panel. Two cards sit behind it as
+pseudo-elements on a `.Hero-hand` wrapper: `paper-2` furthest back, `paper-3` in the middle, each
+with a hairline outline, the card radius, and no shadow. Above 60rem they rotate -7° and -3.5°
+about their bottom edge; below it they square up to a plain offset stack (-10px/-18px and
+-5px/-9px) so the peek stays constant whatever shape the card takes, and inset so the fan never
+crosses the gutter. They are decoration in the strict sense — pseudo-elements, never in the
+accessibility tree — and they are the system's one sanctioned reference to a deck of cards.
+
 ### Ruled Rows (signature)
 
-The system's primary content pattern, used for both activities and hotel facts. A grid row with a
-1px top rule, 24–40px vertical padding, and no rule on the first child. Above 60rem it splits into
-two baseline-aligned columns (2fr/5fr for labels and values, 1fr/1fr for title and description).
-Labels are Manrope 700 at 0.875rem in Muted Blue-Grey; values are Gabarito 800. This is how the
-system presents any set of facts — not a table, not cards.
+The system's primary content pattern, used for both the activities list and the travel facts, and
+owned by one shared pair of classes (`.Rows`, `.Rows-item`) so the two can never drift apart. A grid
+row with a 1px top rule, 40px vertical padding, and no rule on the first child. Above 60rem it
+splits into two baseline-aligned columns: 2fr/5fr for labels and values, 1fr/1fr for title and
+description. Labels are Manrope 700 at 0.875rem in Muted Blue-Grey; values are Gabarito 800. This is
+how the system presents any set of facts — not a table, not cards.
+
+The row pair sits inside `.RowsSection`, a 4/8 grid that puts the section heading on the left and
+the rows on the right, shared so every section built from rows aligns with every other.
 
 ### Placeholder Fill (signature)
 
@@ -405,12 +448,16 @@ button: 16px radius, 48px height, 2px navy border, Focus Blue ring.
 - **Do** keep the navy card the only dark surface on a screen, and keep its shadow to itself.
 - **Do** reach for a hairline rule and a paper tint before reaching for a box, a border, or a shadow.
 - **Do** set every date, rate, and street number in Gabarito 800 with tabular lining numerals.
+- **Do** build any new list of facts from `.Rows` / `.Rows-item` inside `.RowsSection`, so it
+  inherits the rhythm and lines up with the lists already on the page.
 - **Do** split two-column sections asymmetrically (6/5, 7/5, 5/7, 4/8) with `minmax(0, Nfr)` tracks.
 - **Do** hold 120px or more of vertical space between sections on desktop.
 - **Do** wrap any unconfirmed fact in the dashed placeholder rather than inventing a value or hiding
   the row.
 - **Do** keep all copy and links in `src/content.ts`, where an empty string is a known gap.
 - **Do** answer a new typographic need with size, color, or weight from the existing two families.
+- **Do** check a new focus-ring or hairline color against `paper-3`, the deepest band, not against
+  the page.
 
 ### Don't:
 
@@ -422,7 +469,9 @@ button: 16px radius, 48px height, 2px navy border, Focus Blue ring.
 - **Don't** drift toward **big-con hype**: no neon, no countdown timer, no exclamation marks, no
   dense badge art, no crowded sponsor grid. The scale being implied must be the scale that exists.
 - **Don't** drift toward **casino or Vegas card imagery**: no red-and-black suit symbols, no chips,
-  no green baize with gold trim, no playing-card face art as decoration.
+  no green baize with gold trim, no playing-card face art as decoration. The dealt hand in the hero
+  is the whole of this system's card reference, and it is made of blank tinted rectangles; a deck is
+  evoked by the gesture of dealing, never by a pip.
 - **Don't** add a third type family, an italic, or a weight between 500 and 700.
 - **Don't** use uppercase, letter-spaced labels or eyebrow kickers anywhere.
 - **Don't** lift anything on hover; `translateY(-2px)` is not in this vocabulary.
@@ -430,6 +479,8 @@ button: 16px radius, 48px height, 2px navy border, Focus Blue ring.
   perfect circle.
 - **Don't** use Pale Sky Blue as a background or a text color — it marks actions only.
 - **Don't** add a second breakpoint to solve a component problem.
+- **Don't** give a section its own copy of the rows rhythm or the 4/8 grid; change the shared class
+  or you will reintroduce the density drift these classes were extracted to end.
 - **Don't** fabricate imagery, photography, or illustration to fill space. There are no event
   photos, and the logo mark is still being made; type and surface carry the page until real art
   exists. Don't substitute a placeholder mark for the cherry die, and don't strip the image

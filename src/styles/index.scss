@@ -37,6 +37,57 @@
   }
 }
 
+// A section heading beside its ruled rows. Shared so the sections that use it
+// line up with each other: same heading column, same row width.
+.RowsSection {
+  display: grid;
+  gap: var(--space-2xl);
+
+  @media (--md) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--gap-columns);
+  }
+}
+
+// The ruled-rows pattern: a hairline above every row but the first, and one
+// vertical rhythm. Shared so the activities and travel sections cannot drift to
+// different densities again. How a row splits stays the section's own business:
+// 1fr/1fr for a title and prose, 2fr/5fr for a label and a value.
+.Rows {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.Rows-item {
+  display: grid;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  padding-block: var(--space-xl);
+  border-top: var(--rule-hair) solid var(--color-rule);
+
+  &:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  @media (--md) {
+    gap: var(--gap-columns);
+  }
+}
+
+// Inline text link, shared by the activities, travel and footer sections.
+.Link {
+  font-weight: 700;
+  text-decoration-thickness: var(--rule-bar);
+  transition: text-decoration-color var(--dur-short) var(--ease-out);
+
+  &:hover {
+    text-decoration-color: var(--color-accent);
+  }
+}
+
 .Button--onCard {
   border-color: var(--color-card-ink);
   color: var(--color-card-ink);

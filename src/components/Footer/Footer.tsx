@@ -26,7 +26,7 @@ const Footer: React.FC = () => (
             <dt>Questions</dt>
             <dd>
               {mailtoHref ? (
-                <a className="Footer-link" href={mailtoHref}>
+                <a className="Link" href={mailtoHref}>
                   {content.contactEmail}
                 </a>
               ) : (
