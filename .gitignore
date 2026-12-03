@@ -13,3 +13,6 @@ CLAUDE.md
 
 # Playwright MCP inspection output
 .playwright-mcp/
+
+# Claude Code local settings (machine-specific hooks)
+.claude/settings.local.json
