@@ -13,9 +13,10 @@
 
 .About-body {
   display: grid;
-  // 65ch renders ~87 characters in Manrope, because ch measures "0" and not an
-  // average glyph. Capped here so the measure stays under 80.
-  max-width: 58ch;
   gap: var(--space-lg);
   color: var(--color-muted);
+}
+
+.About-paragraph {
+  max-width: 58ch;
 }

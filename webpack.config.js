@@ -1,4 +1,11 @@
 const path = require('path');
+
+// Root-relative urls in CSS (the self-hosted fonts) are served straight out of
+// public/ by CopyWebpackPlugin, so css-loader must not try to resolve them.
+const cssLoader = {
+  loader: 'css-loader',
+  options: { url: { filter: (url) => !url.startsWith('/') } },
+};
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
@@ -29,13 +36,13 @@ module.exports = (env, argv) => {
         },
         {
           test: /\.css$/,
-          use: [MiniCssExtractPlugin.loader, 'css-loader', 'postcss-loader'],
+          use: [MiniCssExtractPlugin.loader, cssLoader, 'postcss-loader'],
         },
         {
           test: /\.s[ac]ss$/i,
           use: [
             MiniCssExtractPlugin.loader,
-            'css-loader',
+            cssLoader,
             'postcss-loader',
             {
               loader: 'sass-loader',
@@ -93,10 +100,8 @@ module.exports = (env, argv) => {
         }),
         new CssMinimizerPlugin(),
       ],
-      splitChunks: {
-        chunks: 'all',
-      },
-      runtimeChunk: 'single',
+      // No code splitting: one page, so a shared vendor chunk has nothing to
+      // share with and only costs extra requests.
     },
     devtool: isProd ? 'source-map' : 'eval-cheap-module-source-map',
     devServer: {

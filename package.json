@@ -4,7 +4,7 @@
   "description": "Midwest Trick Taking Convention website",
   "main": "src/index.tsx",
   "scripts": {
-    "start": "webpack serve --open --mode development",
+    "start": "webpack serve --mode development",
     "dev": "webpack --mode development --watch",
     "build": "webpack --mode production",
     "lint": "eslint 'src/**/*.{ts,tsx,js,jsx}'",

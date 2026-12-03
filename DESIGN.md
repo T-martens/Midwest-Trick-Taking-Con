@@ -255,7 +255,9 @@ headings, and `body` declares weight 500 explicitly, so no weight is ever faked 
 - **Lead** (Manrope 500, `clamp(1.125rem, 0.35vw + 1rem, 1.375rem)`, lh 1.45, max 52ch): One
   sentence under a heading. Always `muted`, never `ink`.
 - **Body** (Manrope 500, 1rem, lh 1.55, max 65ch on unclassed paragraphs): Everything read in
-  sentences. `text-wrap: pretty`.
+  sentences. `text-wrap: pretty`. Prose that sits in a layout column is capped at **58ch**, not
+  65ch: `ch` measures the "0" glyph, so 65ch renders about 87 characters in Manrope. 58ch holds the
+  rendered measure under 80 at every width. The cap lives on `.About-paragraph` and `.Rows-item p`.
 - **Label** (Manrope 700, 0.875rem): Definition-list terms — "When", "Where", "Block rate", "Book
   by" — and nav links. Sentence case, **not** uppercase and **not** letter-spaced.
 
@@ -290,8 +292,15 @@ below 40rem. Within a section, spacing comes from the 2px–144px scale, with 64
 standard gap between a heading block and its content and 24px (`lg`) as the standard gap inside one.
 
 The Hero claims `100dvh - 72px` (the full viewport minus the sticky header) above 60rem, and
-collapses to simple block padding below it. `scroll-padding-top` on `html` keeps anchor jumps clear
-of the sticky header.
+collapses to simple block padding below it.
+
+The sticky header stays one 72px row at every width, so `scroll-padding-top` is a single 96px.
+Above 60rem it carries the wordmark on the left and the three section links plus Register on the
+right. Below 60rem that whole group is replaced by one Menu button, which opens a full-screen
+`<dialog>` holding the same three links as ruled display-scale rows with Register beneath them.
+A native `<dialog>` is used rather than a styled overlay because it supplies Escape, the focus
+trap and page inertness; a `matchMedia` listener closes it on the way past 60rem, since CSS alone
+would hide it while leaving the page inert.
 
 ### Named Rules
 
@@ -424,8 +433,9 @@ accessibility tree — and they are the system's one sanctioned reference to a d
 The system's primary content pattern, used for both the activities list and the travel facts, and
 owned by one shared pair of classes (`.Rows`, `.Rows-item`) so the two can never drift apart. A grid
 row with a 1px top rule, 40px vertical padding, and no rule on the first child. Above 60rem it
-splits into two baseline-aligned columns: 2fr/5fr for labels and values, 1fr/1fr for title and
-description. Labels are Manrope 700 at 0.875rem in Muted Blue-Grey; values are Gabarito 800. This is
+splits into two top-aligned columns: 2fr/5fr for labels and values, 1fr/1fr for title and
+description. Columns align to their tops, not their baselines, because a label and a two-line
+display value have no shared first baseline worth aligning to. Labels are Manrope 700 at 0.875rem in Muted Blue-Grey; values are Gabarito 800. This is
 how the system presents any set of facts — not a table, not cards.
 
 The row pair sits inside `.SectionSplit`, a 4/8 grid that puts the section heading on the left and

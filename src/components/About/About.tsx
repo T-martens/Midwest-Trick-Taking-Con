@@ -10,7 +10,9 @@ const About: React.FC = () => (
       </h2>
       <div className="About-body">
         {content.about.body.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+          <p className="About-paragraph" key={paragraph}>
+            {paragraph}
+          </p>
         ))}
       </div>
     </div>

@@ -10,7 +10,7 @@ const Hero: React.FC = () => (
           Three days of trick-taking in Minneapolis
         </h1>
         <p className="lead Hero-lead">
-          The first annual Midwest convention for trick-taking card games.
+          The first annual Midwest convention for trick-taking, climbing and shedding card games.
         </p>
       </div>
 

@@ -60,6 +60,12 @@
   list-style: none;
 }
 
+// Prose inside a row takes the same measure cap as the About section. It only
+// bites below --md, where a row spans the full single column.
+.Rows-item p {
+  max-width: 58ch;
+}
+
 .Rows-item {
   display: grid;
   align-items: flex-start;

@@ -23,15 +23,19 @@
   min-width: 0;
 }
 
+// The inline nav is the desktop affordance; below --md the menu button replaces it.
 .Header-nav {
-  display: flex;
+  display: none;
   align-items: center;
   gap: var(--space-xs);
+
+  @media (--md) {
+    display: flex;
+  }
 }
 
-// shortcut: the three section links hide on phones (the page is short), add a menu if sections grow.
 .Header-link {
-  display: none;
+  display: inline-flex;
   align-items: center;
   min-height: 44px; // WCAG 2.5.8 target size; nav controls get no inline-text exemption
   padding: var(--space-xs) var(--space-md);
@@ -44,8 +48,103 @@
   &:hover {
     background: var(--color-paper-2);
   }
+}
+
+.Header-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: var(--rule-bar) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink);
+  font: 700 var(--text-sm) / 1.25 var(--font-body);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out);
+
+  &:hover {
+    background: var(--color-paper-2);
+  }
 
   @media (--md) {
-    display: inline-flex;
+    display: none;
   }
+}
+
+.Header-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+// Full-screen menu. A <dialog> so the browser supplies Escape, the focus trap
+// and an inert page; the UA sets display on [open], so only that state is styled.
+.Header-menu {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+
+  &[open] {
+    display: flex;
+  }
+
+  @media (--md) {
+    &[open] {
+      display: none;
+    }
+  }
+}
+
+// The dialog is a top-layer element, so the page behind it still scrolls.
+html:has(.Header-menu[open]) {
+  overflow: hidden;
+}
+
+.Header-menuInner {
+  display: grid;
+  align-content: start;
+  width: 100%;
+  padding-bottom: var(--space-2xl);
+}
+
+.Header-menuBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  // Matches the sticky header it replaces, and its rule doubles as the top rule
+  // of the first menu link, so the list starts flush against it.
+  min-height: 72px;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.Header-menuNav {
+  display: grid;
+}
+
+// Ruled rows, matching how the rest of the page presents a list.
+.Header-menuLink {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  font: var(--display-weight) var(--text-section) / 1.1 var(--font-display);
+  letter-spacing: var(--tracking-display);
+  text-decoration: none;
+}
+
+.Header-menu .Button {
+  justify-content: center;
+  margin-top: var(--space-xl);
 }

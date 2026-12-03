@@ -15,10 +15,10 @@ export const content = {
     city: 'Minneapolis, MN 55439',
   },
   about: {
-    title: 'Nothing but trick-taking',
+    title: 'Trick-taking and its cousins',
     body: [
-      'Most conventions give the genre a corner. This one gives it the whole weekend. From Friday afternoon to Sunday afternoon, every game in the room is a trick-taker: the oldest and deepest family in cards, played by people who came for exactly that.',
-      'It is also the first one. A small crew, one hotel, three days. Bring a game, borrow one of the 550 in the library, or sit down with someone who will teach you a new one in a single hand.',
+      'Most conventions give the genre a corner. This one gives it the whole weekend. From Friday afternoon to Sunday afternoon, the room is trick-takers old and new, plus the climbing and shedding games that grew out of the same idea: you follow what the last player led, or you get out of the way.',
+      'It is also the first one located in the Midwest, which has its own history of appreciating the genre. The convention is a chance to meet other players, learn new games, and play the ones you already know.',
     ],
   },
   price: '$40 for the weekend',
@@ -36,7 +36,7 @@ export const content = {
     {
       title: 'Open play',
       description:
-        'Nokosu Dice, 3 Tricky Pigs, Bid Coin, Quashars, Rebel Princess, and more than 550 others in the library. Bring a game or borrow one, then find a table.',
+        'Trick taking games like Nokosu Dice, 3 Tricky Pigs, Bid Coin, Quashars and Rebel Princess. Climbing and shedding games like Scout, Tabletop Climber, Many Stories Mansion, and Loners. Plus more than 550 others in the library. Bring a game or borrow one, then find a table.',
       link: 'https://boardgamegeek.com/geeklist/378447/midwest-trick-taking-con-library', // this is the BGG Geeklist for the library, which is a curated list of games that will be available to play at the con
       linkLabel: 'See the library on BoardGameGeek',
     },
@@ -48,7 +48,8 @@ export const content = {
     },
     {
       title: 'Tournaments',
-      description: 'Organized competitive events running through the weekend.',
+      description:
+        'Bracketed play for the games with a competitive scene. Formats announced closer to the date.',
     },
   ],
 };
@@ -66,15 +67,26 @@ export const linkProps = (href: string) =>
 
 export const mailtoHref = content.contactEmail ? `mailto:${content.contactEmail}` : '';
 
-// An all-day 3-day event, served as a data URI so the static site needs no backend.
+// Served as a data URI so the static site needs no backend.
+//
+// Deliberately an all-day event covering all three days, even though the con runs
+// 16:00 Friday to 16:00 Sunday: people add this to decide whether the weekend is
+// free, and a timed block would leave Friday morning looking available to someone
+// who still has to travel. Change it only if attendees ask for the real hours.
+//
 // DTEND is exclusive in RFC 5545, so it is the day after the last day.
-const icsDay = (iso: string, plusDays = 0) => {
+export const icsDay = (iso: string, plusDays = 0) => {
   const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + plusDays);
   return d.toISOString().slice(0, 10).replace(/-/g, '');
 };
 
-const icsFile = [
+// RFC 5545 gives backslash, semicolon and comma a meaning inside a TEXT value, so
+// an unescaped comma in the address makes strict readers truncate it.
+export const icsText = (value: string) =>
+  value.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,');
+
+export const icsFile = [
   'BEGIN:VCALENDAR',
   'VERSION:2.0',
   'PRODID:-//Midwest Trick Taking Con//EN',
@@ -83,10 +95,12 @@ const icsFile = [
   'DTSTAMP:20261201T000000Z',
   `DTSTART;VALUE=DATE:${icsDay(content.dates.start)}`,
   `DTEND;VALUE=DATE:${icsDay(content.dates.end, 1)}`,
-  `SUMMARY:${content.name}`,
-  `LOCATION:${content.venue.street}, ${content.venue.city}`,
+  `SUMMARY:${icsText(content.name)}`,
+  `LOCATION:${icsText(`${content.venue.street}, ${content.venue.city}`)}`,
   'END:VEVENT',
   'END:VCALENDAR',
+  // RFC 5545 ends every content line, the last one included, with CRLF.
+  '',
 ].join('\r\n');
 
 export const calendarHref = `data:text/calendar;charset=utf-8,${encodeURIComponent(icsFile)}`;

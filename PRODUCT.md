@@ -39,9 +39,11 @@ to be found, understood in one pass, believed, and remembered — not to maximiz
 
 ## Positioning
 
-A convention devoted entirely to trick-taking, not a genre track inside a general board game con.
-Three days of nothing but the oldest and deepest card-game family, in one hotel, in the upper
-midwest. That single-genre commitment is the claim a neighboring event could not truthfully copy.
+A convention devoted entirely to trick-taking and the climbing and shedding games beside it, not a
+genre track inside a general board game con. Three days of nothing but that family of card games,
+in one hotel, in the upper midwest. That commitment is the claim a neighboring event could not
+truthfully copy. The scope is deliberately the family, not the single mechanism: a climber like
+Scout belongs because it shares the follow-or-pass logic, while an unrelated card game does not.
 
 ## Operating Context
 
@@ -51,7 +53,8 @@ midwest. That single-genre commitment is the claim a neighboring event could not
   July 5 2027, with an airport shuttle between MSP and the front door. The block has a real
   reservation link (in `src/content.ts`).
 - **Game library:** a curated BoardGameGeek geeklist of titles that will be available to borrow
-  on site. Attendees also bring their own games.
+  on site, over 550 of them. Trick-takers old and new, plus climbing and shedding games such as
+  Scout, Tabletop Climber, Many Stories Mansion and Loners. Attendees also bring their own games.
 - **Activity tracks:** open play, tournaments, teaching sessions. Subject to slight change.
 - Attendees are deciding on travel and lodging, so dates, address and the hotel deadline are
   load-bearing facts, not decoration.

@@ -21,6 +21,11 @@
 
 // Reverts the row's display face for the link alone.
 .Hotel-directions {
+  // Block-level, so it gets no inline-text exemption from WCAG 2.5.8; padded to
+  // the 24px minimum rather than leaning on the spacing exception.
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   font-family: var(--font-body);
   font-size: var(--text-md);
   letter-spacing: 0;
