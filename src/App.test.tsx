@@ -24,7 +24,7 @@ test('the mobile menu opens with the sections and Register, and closes on a link
   expect(menu.hasAttribute('open')).toBe(true);
 
   const inMenu = within(menu);
-  ['About', 'Activities', 'Travel'].forEach((label) =>
+  ['About', 'Activities', 'Schedule', 'Travel'].forEach((label) =>
     expect(inMenu.getByRole('link', { name: label }).getAttribute('href')).toBe(
       `#${label.toLowerCase()}`
     )
@@ -33,4 +33,34 @@ test('the mobile menu opens with the sections and Register, and closes on a link
 
   fireEvent.click(inMenu.getByRole('link', { name: 'Travel' }));
   expect(menu.hasAttribute('open')).toBe(false);
+});
+
+test('the skip link is the first tab stop and lands on <main>', () => {
+  const { container } = render(<App />);
+
+  const skip = screen.getByRole('link', { name: 'Skip to content' });
+  expect(skip.getAttribute('href')).toBe('#main');
+
+  // First in the DOM is first in the tab order here: nothing before it is
+  // focusable, so the link actually skips the header rather than sitting in it.
+  const focusable = container.querySelectorAll('a[href], button');
+  expect(focusable[0]).toBe(skip);
+  expect(container.querySelector('#main')?.tagName).toBe('MAIN');
+});
+
+test('each crossover day stays bound to the close time it modifies', () => {
+  const { container } = render(<App />);
+
+  // The two nights past midnight; Sunday ends at 3 PM and has no crossover.
+  const closes = container.querySelectorAll('.Schedule-close');
+  expect(closes.length).toBe(3);
+  expect(closes[0].textContent).toBe('1:00 AM\u00a0Saturday');
+  expect(closes[1].textContent).toBe('1:00 AM\u00a0Sunday');
+  expect(closes[2].textContent).toBe('3:00 PM');
+
+  // A crossover outside its .Schedule-close could wrap onto its own line and
+  // read as a qualifier on the whole row.
+  container
+    .querySelectorAll('.Schedule-crossover')
+    .forEach((c) => expect(c.closest('.Schedule-close')).not.toBeNull());
 });

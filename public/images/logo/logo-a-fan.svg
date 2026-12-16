@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="86.5 62.35 54 54" role="img" aria-label="Midwest Trick Taking Con">
+  <title>Midwest Trick Taking Con</title>
+  <!-- Option A: the top set of three cards, cropped to their bounding box.
+       Geometry lifted unchanged from potentialLogos.svg: the card is defined
+       once and placed, so the fan keeps the angles as drawn. -->
+  <defs>
+    <g id="card">
+      <rect x="152.13541" y="286.54376" width="25" height="35" rx="2" ry="2"
+            fill="#52c9e8" stroke="#002d5d" stroke-width="1" stroke-linejoin="round" />
+      <g fill="#002d5d" transform="translate(-8.074208,132.64455)">
+        <path d="m 168.65466,153.89919 h -6.41383 v 10.69696 l 3.15743,-1.82294 3.26716,1.88629 z" />
+        <path d="m 176.76459,188.89919 h 6.41383 v -10.69696 l -3.15743,1.82294 -3.26716,-1.88629 z" />
+      </g>
+      <path fill="#ffffff" transform="matrix(0.73937666,0,0,0.73937666,16.845748,168.0942)"
+            d="m 190.06979,170.38404 -0.55595,-1.56336 -1.49857,0.71234 0.71234,-1.49857 -1.56335,-0.55595 1.56335,-0.55595 -0.71234,-1.49857 1.49857,0.71234 0.55595,-1.56335 0.55595,1.56335 1.49858,-0.71234 -0.71234,1.49857 1.56335,0.55595 -1.56335,0.55595 0.71234,1.49857 -1.49858,-0.71234 z" />
+      <path fill="#ffffff" transform="matrix(0.73937666,0,0,0.73937666,31.358748,192.3339)"
+            d="m 190.06979,170.38404 -0.55595,-1.56336 -1.49857,0.71234 0.71234,-1.49857 -1.56335,-0.55595 1.56335,-0.55595 -0.71234,-1.49857 1.49857,0.71234 0.55595,-1.56335 0.55595,1.56335 1.49858,-0.71234 -0.71234,1.49857 1.56335,0.55595 -1.56335,0.55595 0.71234,1.49857 -1.49858,-0.71234 z" />
+    </g>
+  </defs>
+  <use href="#card" transform="rotate(-15,-686.34657,417.46515)" />
+  <use href="#card" transform="translate(-52.10513,-215.49317)" />
+  <use href="#card" transform="rotate(15,951.61447,30.839553)" />
+</svg>

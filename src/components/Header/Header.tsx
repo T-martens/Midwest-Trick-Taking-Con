@@ -5,6 +5,7 @@ import './Header.scss';
 const sections = [
   { href: '#about', label: 'About' },
   { href: '#activities', label: 'Activities' },
+  { href: '#schedule', label: 'Schedule' },
   { href: '#travel', label: 'Travel' },
 ];
 
@@ -28,6 +29,11 @@ const Header: React.FC = () => {
 
   return (
     <header className="Header">
+      {/* First tab stop on the page: a sticky header with five controls is
+          otherwise retraversed on every anchor jump. */}
+      <a className="Header-skip visually-hidden" href="#main">
+        Skip to content
+      </a>
       <div className="Header-inner container">
         <a className="Header-wordmark" href="#top" aria-label={`${content.name}, back to top`}>
           {content.name}

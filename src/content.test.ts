@@ -1,4 +1,4 @@
-import { calendarHref, icsDay, icsFile, icsText } from './content';
+import { calendarHref, content, crossesMidnight, icsDay, icsFile, icsText } from './content';
 
 test('the calendar covers all three days', () => {
   // DTEND is exclusive, so the 26th is what makes the 25th the last day.
@@ -7,7 +7,7 @@ test('the calendar covers all three days', () => {
 });
 
 test('icsDay ignores the time and rolls the month over correctly', () => {
-  expect(icsDay('2027-07-25T16:00:00')).toBe('20270725');
+  expect(icsDay('2027-07-25T15:00:00')).toBe('20270725');
   expect(icsDay('2027-07-31T16:00:00', 1)).toBe('20270801');
 });
 
@@ -22,4 +22,27 @@ test('commas in the address are escaped so readers keep the whole value', () => 
 test('the file ends with CRLF and is served as a calendar data URI', () => {
   expect(icsFile.endsWith('END:VCALENDAR\r\n')).toBe(true);
   expect(calendarHref.startsWith('data:text/calendar;charset=utf-8,')).toBe(true);
+});
+
+test('every scheduled day runs forwards, including the two nights past midnight', () => {
+  // Dating a 1 AM close to its opening day is the bug this guards: it would
+  // close the room seven hours before it opened.
+  expect(content.schedule.map((d) => d.date)).toEqual(['2027-07-23', '2027-07-24', '2027-07-25']);
+
+  content.schedule.forEach((day) => {
+    expect(day.open.startsWith(day.date)).toBe(true);
+    expect(Date.parse(day.close)).toBeGreaterThan(Date.parse(day.open));
+  });
+
+  expect(content.schedule.map(crossesMidnight)).toEqual([true, true, false]);
+  expect(content.schedule.map((d) => d.close)).toEqual([
+    '2027-07-24T01:00',
+    '2027-07-25T01:00',
+    '2027-07-25T15:00', // 3 PM, the owner's stated end, not 4
+  ]);
+});
+
+test('registration is a Friday-only fact', () => {
+  const withRegistration = content.schedule.filter((d) => 'registration' in d);
+  expect(withRegistration.map((d) => d.date)).toEqual(['2027-07-23']);
 });

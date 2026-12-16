@@ -28,12 +28,13 @@
 
 .Button--primary {
   background: var(--color-accent);
-  border-color: var(--color-accent);
   color: var(--color-accent-ink);
 
+  // The ink border from .Button is kept, not recoloured to the accent: an
+  // accent-on-accent edge measures 1.67:1 against paper, so the control loses
+  // its boundary for a low-vision reader while the fill still carries meaning.
   &:hover {
     background: var(--color-accent-2);
-    border-color: var(--color-accent-2);
   }
 }
 
@@ -80,6 +81,33 @@
 
   @media (--md) {
     gap: var(--gap-columns);
+  }
+}
+
+// A label/value facts row. Shared by the Schedule and Hotel sections so two
+// fact lists cannot drift to different splits or different type.
+.Rows-item--facts {
+  dt {
+    font-weight: 700;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  dd {
+    margin: 0;
+    font: var(--display-weight) var(--text-title) / 1.2 var(--font-display);
+    letter-spacing: var(--tracking-display);
+    // The `font:` shorthand above resets font-variant, so the Tabular Fact Rule
+    // has to be restated after it, not inherited from the block.
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  dt {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  @media (--md) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
   }
 }
 

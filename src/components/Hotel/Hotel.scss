@@ -5,7 +5,6 @@
   background: var(--color-paper-3);
 }
 
-
 .Hotel-head {
   display: grid;
   gap: var(--space-lg);
@@ -47,34 +46,15 @@
   color: var(--color-muted);
 }
 
-// Rhythm and rules come from .Rows-item; this section owns only its split.
-.Hotel-row {
-  dt {
-    font-weight: 700;
-    font-size: var(--text-sm);
-    color: var(--color-muted);
-  }
-
-  dd {
-    margin: 0;
-    font: var(--display-weight) var(--text-title) / 1.2 var(--font-display);
-    letter-spacing: var(--tracking-display);
-  }
-
-  @media (--md) {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
-  }
-}
-
 // The one fact with a deadline before the event, so it takes the system's
 // display-type-as-data treatment rather than sitting at zip-code weight.
-.Hotel-row--deadline dd {
+.Rows-item--facts.Hotel-row--deadline dd {
   font-size: var(--text-3xl);
   line-height: 1.05;
 }
 
 // The only row whose value carries a second line.
-.Hotel-row--address dd {
+.Rows-item--facts.Hotel-row--address dd {
   display: grid;
   gap: var(--space-2xs);
   justify-items: start;

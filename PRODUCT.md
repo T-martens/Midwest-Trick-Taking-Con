@@ -47,7 +47,7 @@ Scout belongs because it shares the follow-or-pass logic, while an unrelated car
 
 ## Operating Context
 
-- **Dates:** July 23–25, 2027 (Friday–Sunday). Start 16:00 Friday, end 16:00 Sunday.
+- **Dates:** July 23–25, 2027 (Friday–Sunday). Start 16:00 Friday, end 15:00 Sunday.
 - **Venue:** 7800 Normandale Blvd, Minneapolis, MN 55439.
 - **Hotel:** DoubleTree by Hilton Bloomington – Minneapolis South. Room block at $149/night, book by
   July 5 2027, with an airport shuttle between MSP and the front door. The block has a real

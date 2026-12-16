@@ -1,0 +1,59 @@
+@use '../../styles/media';
+
+// paper / paper-2 / paper / paper-2 / paper-3 down the page: no two adjacent
+// bands share a tint, and paper-3 stays the single logistics band (Three Paper).
+.Schedule {
+  padding-block: var(--section-gap-s);
+  background: var(--color-paper-2);
+}
+
+.Schedule-head {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+  align-content: start;
+}
+
+// The hours and their day qualifier are one fact, so they sit closer than the
+// registration line below them.
+.Schedule-day dd {
+  display: grid;
+  gap: var(--space-2xs);
+  justify-items: start;
+}
+
+// The times are the only reason this section exists, so they take the
+// display-type-as-data treatment. Tabular figures keep the three rows' colons
+// on the same x-position (The Tabular Fact Rule).
+.Schedule-hours {
+  font-size: var(--text-3xl);
+  line-height: 1.05;
+  font-variant-numeric: lining-nums tabular-nums;
+
+  // A clock must never break across lines: at 320px the full string wraps, and
+  // without this it splits as "1:00" / "AM". If it has to wrap, it wraps at "to",
+  // which carries the close time and its day across together.
+  time,
+  .Schedule-close {
+    white-space: nowrap;
+  }
+}
+
+// Annotation, not a second fact: reverts to the body voice inside a display
+// value, the same move .Hotel-directions makes. The crossover stays inline so
+// it cannot be read as a qualifier on the row rather than on the close time.
+.Schedule-crossover,
+.Schedule-detail {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--text-md);
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: var(--color-muted);
+}
+
+// A separate fact from the hours, so it sits a step further away than the
+// 2xs grid gap: set here rather than doubling up with the gap.
+.Schedule-detail {
+  margin-top: var(--space-2xs);
+}

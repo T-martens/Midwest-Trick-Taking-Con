@@ -19,7 +19,7 @@ const Hotel: React.FC = () => {
 
         <div className="Hotel-stay">
           <dl className="Rows">
-            <div className="Rows-item Hotel-row Hotel-row--address">
+            <div className="Rows-item Rows-item--facts Hotel-row Hotel-row--address">
               <dt>Address</dt>
               <dd>
                 <address className="Hotel-address">
@@ -30,16 +30,16 @@ const Hotel: React.FC = () => {
                 </a>
               </dd>
             </div>
-            <div className="Rows-item Hotel-row">
+            <div className="Rows-item Rows-item--facts">
               <dt>Hotel</dt>
               <dd>{name || <Fill>Hotel name to be announced</Fill>}</dd>
             </div>
-            <div className="Rows-item Hotel-row">
+            <div className="Rows-item Rows-item--facts">
               <dt>Block rate</dt>
               <dd>{rate || <Fill>Rate to be announced</Fill>}</dd>
             </div>
             {bookBy && (
-              <div className="Rows-item Hotel-row Hotel-row--deadline">
+              <div className="Rows-item Rows-item--facts Hotel-row Hotel-row--deadline">
                 <dt>Book by</dt>
                 <dd>{bookBy}</dd>
               </div>

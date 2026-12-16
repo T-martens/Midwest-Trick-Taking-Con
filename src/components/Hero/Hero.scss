@@ -3,7 +3,7 @@
 .Hero {
   display: grid;
   align-items: center;
-  padding-block: var(--space-2xl);
+  padding-block: var(--section-gap-s);
 
   @media (--md) {
     min-height: calc(100dvh - 72px);
