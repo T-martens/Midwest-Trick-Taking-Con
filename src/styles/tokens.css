@@ -54,4 +54,10 @@
   --shadow-card: 0 14px 32px -16px oklch(22% 0.06 268 / 0.5);
   --tracking-display: -0.025em;
   --display-weight: 800;
+
+  /* Hero-only. Sanctioned exception to the Signal Blue, Three Paper and One
+     Dealt Card rules: these values are legal in .Hero and nowhere else. */
+  --color-hero-ground: oklch(30.1% 0.097 255);
+  --color-hero-signal: oklch(78.1% 0.114 218);
+  --tracking-mega: -0.04em;
 }

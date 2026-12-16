@@ -64,3 +64,16 @@ test('each crossover day stays bound to the close time it modifies', () => {
     .querySelectorAll('.Schedule-crossover')
     .forEach((c) => expect(c.closest('.Schedule-close')).not.toBeNull());
 });
+
+test('the hero carries the mark without putting it in the accessibility tree', () => {
+  const { container } = render(<App />);
+  const hero = container.querySelector('.Hero');
+  // The mark is a CSS background on .Hero-ground rather than an <img>, so it
+  // needs no alt text; aria-hidden is belt and braces.
+  expect(hero?.querySelector('.Hero-ground')?.getAttribute('aria-hidden')).toBe('true');
+  expect(hero?.querySelectorAll('img').length).toBe(0);
+  // The headline breaks into written lines but stays one sentence when read.
+  expect(hero?.querySelector('#hero-title')?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
+    'Three days of trick-taking in Minneapolis'
+  );
+});

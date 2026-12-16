@@ -142,6 +142,13 @@ Rules:
 - The One Dealt Card Rule. Deep navy as a *surface* appears exactly once per screen — the Hero
 - The Signal Blue Rule. Pale sky blue means "you can act here." It fills the primary button and
 - The Three Paper Rule. Section backgrounds come from exactly three values (`paper`, `paper-2`,
+- The Hero Exception. The hero, and only the hero, is exempt from the One Dealt Card, Signal
+  Blue and Three Paper rules. It takes a navy ground, `--color-hero-ground`, with the mark tiled
+  across it tone-on-tone at 10% as the surface the headline is set on, and `--color-hero-signal`
+  for the fact panel's outline and labels. Both values are legal inside `.Hero` and nowhere else,
+  and the mark's cyan at this scale is a mark colour, never a control. The tiling fades out over
+  the last 160px so the navy meets the paper section below on a flat edge. Every section beneath
+  the hero obeys the three rules unchanged.
 - The Two Voice Rule. Gabarito 800 or Manrope 500/700.
 - The Tabular Fact Rule. Every date, price, rate, and street number carries
 - The Quiet Label Rule. Labels stay sentence case at 0.875rem.
