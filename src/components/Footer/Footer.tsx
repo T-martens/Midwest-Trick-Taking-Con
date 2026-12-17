@@ -1,5 +1,5 @@
 import React from 'react';
-import { calendarHref, content, dates, mailtoHref } from '../../content';
+import { calendarHref, content, dates, linkProps, mailtoHref } from '../../content';
 import './Footer.scss';
 
 const Footer: React.FC = () => (
@@ -44,6 +44,20 @@ const Footer: React.FC = () => (
 
       <p className="Footer-signoff">See you at the table.</p>
       <p className="Footer-from">The Midwest Trick Taking Con crew, Minneapolis, July 2027</p>
+      <p className="Footer-credit">
+        {/* Decorative: the text beside it already says whose mark this is. */}
+        <img
+          className="Footer-mark"
+          src="/images/logo/logo-a-fan.svg"
+          alt=""
+          width={48}
+          height={48}
+        />
+        <span className="Footer-creditLabel">Logo designed by</span>
+        <a className="Link" {...linkProps(content.logoCredit.url)}>
+          {content.logoCredit.name}
+        </a>
+      </p>
     </div>
   </footer>
 );

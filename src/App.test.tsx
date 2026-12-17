@@ -61,6 +61,14 @@ test('widening past the breakpoint closes an open menu so the page is not left i
   }
 });
 
+test('the footer credits the logo designer with a link that opens off-site', () => {
+  render(<App />);
+  const credit = screen.getByRole('link', { name: content.logoCredit.name });
+  expect(credit.getAttribute('href')).toBe(content.logoCredit.url);
+  expect(credit.getAttribute('target')).toBe('_blank');
+  expect(credit.getAttribute('rel')).toBe('noopener noreferrer');
+});
+
 test('the skip link is the first tab stop and lands on <main>', () => {
   const { container } = render(<App />);
 

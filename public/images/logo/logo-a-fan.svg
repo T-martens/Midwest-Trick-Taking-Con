@@ -1,8 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="86.5 62.35 54 54" role="img" aria-label="Midwest Trick Taking Con">
   <title>Midwest Trick Taking Con</title>
-  <!-- Option A: the top set of three cards, cropped to their bounding box.
-       Geometry lifted unchanged from potentialLogos.svg: the card is defined
-       once and placed, so the fan keeps the angles as drawn. -->
   <defs>
     <g id="card">
       <rect x="152.13541" y="286.54376" width="25" height="35" rx="2" ry="2"
