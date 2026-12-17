@@ -27,7 +27,7 @@ export const content = {
     bookBy: 'July 5, 2027',
     shuttle: 'The hotel runs a shuttle between MSP airport and the front door.',
     blockUrl:
-      'https://links.h6.hilton.com/f/a/oZMVaepzZm1KrrVjaPB8xQ~~/AAQRxRA~/-mX3WhPck4IGBL2aUJFhybO2Cl8t5KFSM9J29HeLtRgt7tcRxDAhZsoSImVGYxb4sYzfDjKujf3i3M0-nJGvQuDG8N0Gl6tzZrNbp1Mc5wTAafu0T5OQ4B1voikd03FNcIFuGdlYnxIA28etFWv3TkCeH2XwItyNpRxn_A-jNjZJ3oCIDEj0LCEJd8gG7A3-',
+      'https://www.hilton.com/en/attend-my-event/mspbsdt-mat-917c35e6-e70e-4607-8e89-8b841021eed5/',
   },
   schedule: [
     {
