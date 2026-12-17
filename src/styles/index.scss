@@ -122,11 +122,3 @@
   }
 }
 
-.Button--onCard {
-  border-color: var(--color-card-ink);
-  color: var(--color-card-ink);
-
-  &:hover {
-    background: color-mix(in oklch, var(--color-card-ink) 8%, transparent);
-  }
-}

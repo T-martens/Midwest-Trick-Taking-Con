@@ -46,7 +46,7 @@ const Hero: React.FC = () => (
             <a className="Button Button--primary" {...linkProps(registerHref)}>
               Register
             </a>
-            <a className="Button Button--onCard" href="#travel">
+            <a className="Button" href="#travel">
               Book the hotel
             </a>
           </div>

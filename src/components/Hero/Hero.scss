@@ -81,20 +81,15 @@
   color: var(--color-card-ink);
 }
 
-// Outlined, not filled: the only element on the site the ground shows through.
 .Hero-card {
   padding: var(--space-lg);
+  background: var(--color-card);
+  color: var(--color-ink);
   border: var(--rule-bar) solid var(--color-hero-signal);
   border-radius: var(--radius-card);
 
   @media (--md) {
     padding: var(--space-xl);
-  }
-
-  :focus-visible {
-    // currentColor: each control already carries the right ink for this ground,
-    // and a fixed ring colour would be wrong for one of them.
-    outline-color: currentColor;
   }
 }
 
@@ -106,7 +101,7 @@
   dt {
     font-weight: 700;
     font-size: var(--text-sm);
-    color: var(--color-hero-signal);
+    color: var(--color-muted);
   }
 
   dd {
@@ -126,5 +121,5 @@
   gap: var(--space-sm);
   margin-top: var(--space-xl);
   padding-top: var(--space-lg);
-  border-top: var(--rule-bar) solid color-mix(in oklch, var(--color-card-ink) 15%, transparent);
+  border-top: var(--rule-bar) solid color-mix(in oklch, var(--color-ink) 15%, transparent);
 }

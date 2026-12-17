@@ -42,7 +42,7 @@
   --color-accent-ink: oklch(25.1% 0.092 272);
   /* Dark enough to clear 3:1 (WCAG 2.2 SC 1.4.11) against paper-3, the deepest band. */
   --color-focus: oklch(53% 0.17 252);
-  --color-card: oklch(25.1% 0.092 272);
+  --color-card: oklch(100% 0 0);
   --color-card-ink: oklch(99% 0.005 250);
   --font-display: 'Gabarito', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Manrope', ui-sans-serif, system-ui, sans-serif;

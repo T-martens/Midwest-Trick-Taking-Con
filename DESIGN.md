@@ -13,7 +13,7 @@ colors:
   accent-2: "oklch(72% 0.095 235)"
   accent-ink: "oklch(25.1% 0.092 272)"
   focus: "oklch(53% 0.17 252)"
-  card: "oklch(25.1% 0.092 272)"
+  card: "oklch(100% 0 0)"
   card-ink: "oklch(99% 0.005 250)"
   error: "oklch(52% 0.19 27)"
   success: "oklch(50% 0.12 150)"
@@ -98,15 +98,9 @@ components:
     height: "48px"
   button-primary-hover:
     backgroundColor: "{colors.accent-2}"
-  button-oncard:
-    backgroundColor: "transparent"
-    textColor: "{colors.card-ink}"
-    rounded: "{rounded.control}"
-    padding: "0 24px"
-    height: "48px"
   card:
     backgroundColor: "{colors.card}"
-    textColor: "{colors.card-ink}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.card}"
     padding: "40px"
   card-behind:
@@ -145,8 +139,8 @@ Rules:
 - The Hero Exception. The hero, and only the hero, is exempt from the One Dealt Card, Signal
   Blue and Three Paper rules. It takes a navy ground, `--color-hero-ground`, with the mark tiled
   across it tone-on-tone at 10% as the surface the headline is set on, and `--color-hero-signal`
-  for the fact panel's outline and labels. Both values are legal inside `.Hero` and nowhere else,
-  and the mark's cyan at this scale is a mark colour, never a control. The tiling fades out over
+  for the fact panel's outline; the panel itself is solid white with ink text. Both values are
+  legal inside `.Hero` and nowhere else, and the mark's cyan at this scale is a mark colour, never a control. The tiling fades out over
   the last 160px so the navy meets the paper section below on a flat edge. Every section beneath
   the hero obeys the three rules unchanged.
 - The Two Voice Rule. Gabarito 800 or Manrope 500/700.
