@@ -28,7 +28,6 @@
   --gutter: 64px;
   --gap-columns: 32px;
   --section-gap-s: 120px;
-  --z-raised: 10;
   --z-sticky-nav: 300;
   /* Minnesota state flag: dark navy and light blue on an off-white page. */
   --color-paper: oklch(97.9% 0.006 271);
@@ -51,7 +50,6 @@
   --radius-pill: 999px;
   --rule-hair: 1px;
   --rule-bar: 2px;
-  --shadow-card: 0 14px 32px -16px oklch(22% 0.06 268 / 0.5);
   --tracking-display: -0.025em;
   --display-weight: 800;
 

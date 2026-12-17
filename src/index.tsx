@@ -14,8 +14,6 @@ if (!container) {
 const root = createRoot(container);
 root.render(
   <React.StrictMode>
-    <div className="app">
-      <App />
-    </div>
+    <App />
   </React.StrictMode>
 );

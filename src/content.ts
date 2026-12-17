@@ -3,7 +3,6 @@
 export const content = {
   name: 'Midwest Trick Taking Con',
   dates: {
-    label: 'July 23 to 25, 2027',
     days: 'Friday to Sunday',
     // ISO 8601 requires the T separator; a space is valid HTML but third-party
     // calendar and rich-result parsers reject it.
@@ -86,6 +85,17 @@ export const clockTime = (iso: string) =>
 
 export const weekdayName = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { weekday: 'long' });
+
+// Every displayed date comes from start/end, so the hero and footer cannot disagree.
+// shortcut: "July 23 to 25" assumes start and end share a month; name the end month if they ever don't.
+export const dates = {
+  from: new Date(content.dates.start).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+  }),
+  to: new Date(content.dates.end).getDate(),
+  year: new Date(content.dates.start).getFullYear(),
+};
 
 // A close past midnight lands on a later date than the day it belongs to, and
 // the visible text has to name that day: "1:00 AM" under "Saturday, July 24"

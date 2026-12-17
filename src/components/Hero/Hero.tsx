@@ -1,5 +1,5 @@
 import React from 'react';
-import { content, linkProps, registerHref } from '../../content';
+import { content, dates, linkProps, registerHref } from '../../content';
 import './Hero.scss';
 
 const Hero: React.FC = () => (
@@ -27,10 +27,12 @@ const Hero: React.FC = () => (
             <div>
               <dt>When</dt>
               <dd className="Hero-fact">
-                <time dateTime={content.dates.start}>July 23</time> to{' '}
-                <time dateTime={content.dates.end}>25</time>
+                <time dateTime={content.dates.start}>{dates.from}</time> to{' '}
+                <time dateTime={content.dates.end}>{dates.to}</time>
               </dd>
-              <dd>{content.dates.days}, 2027</dd>
+              <dd>
+                {content.dates.days}, {dates.year}
+              </dd>
             </div>
             <div>
               <dt>Where</dt>

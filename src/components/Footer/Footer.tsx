@@ -1,5 +1,5 @@
 import React from 'react';
-import { calendarHref, content, mailtoHref } from '../../content';
+import { calendarHref, content, dates, mailtoHref } from '../../content';
 import './Footer.scss';
 
 const Footer: React.FC = () => (
@@ -10,7 +10,9 @@ const Footer: React.FC = () => (
         <dl className="Footer-facts">
           <div className="Footer-fact">
             <dt>When</dt>
-            <dd>{content.dates.label}</dd>
+            <dd>
+              {dates.from} to {dates.to}, {dates.year}
+            </dd>
           </div>
           <div className="Footer-fact">
             <dt>Where</dt>

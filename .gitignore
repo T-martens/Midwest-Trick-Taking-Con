@@ -16,3 +16,6 @@ CLAUDE.md
 
 # Claude Code local settings (machine-specific hooks)
 .claude/settings.local.json
+
+# verify-site skill: run state and proof artifacts
+.verify/

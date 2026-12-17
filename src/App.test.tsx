@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 import { content, registerHref } from './content';
 
@@ -33,6 +33,32 @@ test('the mobile menu opens with the sections and Register, and closes on a link
 
   fireEvent.click(inMenu.getByRole('link', { name: 'Travel' }));
   expect(menu.hasAttribute('open')).toBe(false);
+});
+
+test('widening past the breakpoint closes an open menu so the page is not left inert', () => {
+  const original = window.matchMedia;
+  const desktop = {
+    matches: false,
+    onChange: () => {},
+    addEventListener(_: string, fn: () => void) {
+      this.onChange = fn;
+    },
+    removeEventListener: () => {},
+  };
+  window.matchMedia = (() => desktop) as unknown as typeof window.matchMedia;
+
+  try {
+    render(<App />);
+    const menu = screen.getByRole('dialog', { hidden: true });
+    fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
+    expect(menu.hasAttribute('open')).toBe(true);
+
+    desktop.matches = true;
+    act(() => desktop.onChange());
+    expect(menu.hasAttribute('open')).toBe(false);
+  } finally {
+    window.matchMedia = original;
+  }
 });
 
 test('the skip link is the first tab stop and lands on <main>', () => {

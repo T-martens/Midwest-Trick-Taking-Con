@@ -105,12 +105,9 @@ module.exports = (env, argv) => {
     },
     devtool: isProd ? 'source-map' : 'eval-cheap-module-source-map',
     devServer: {
-      // serve both the public folder and the generated dist so static assets
-      // in `public/` are available during development
-      static: [
-        { directory: path.resolve(__dirname, 'public') },
-        { directory: path.resolve(__dirname, 'dist') },
-      ],
+      // public/ only: serving dist/ too would let a stale production build mask a
+      // file deleted from public/.
+      static: { directory: path.resolve(__dirname, 'public') },
       hot: true,
       open: true,
       port: 3000,

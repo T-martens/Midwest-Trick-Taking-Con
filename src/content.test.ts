@@ -1,4 +1,8 @@
-import { calendarHref, content, crossesMidnight, icsDay, icsFile, icsText } from './content';
+import { calendarHref, content, crossesMidnight, dates, icsDay, icsFile, icsText } from './content';
+
+test('displayed dates are derived from start and end', () => {
+  expect(`${dates.from} to ${dates.to}, ${dates.year}`).toBe('July 23 to 25, 2027');
+});
 
 test('the calendar covers all three days', () => {
   // DTEND is exclusive, so the 26th is what makes the 25th the last day.
