@@ -25,6 +25,8 @@ html {
   scrollbar-color: var(--color-muted) var(--color-paper);
   scroll-padding-top: var(--space-3xl);
   scroll-behavior: smooth;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: color-mix(in oklab, var(--color-accent) 35%, transparent);
 }
 body {
   margin: 0;

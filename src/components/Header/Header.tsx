@@ -31,7 +31,12 @@ const Header: React.FC = () => {
         Skip to content
       </a>
       <div className="Header-inner container">
-        <a className="Header-wordmark" href="#top" aria-label={`${content.name}, back to top`}>
+        <a
+          className="Header-wordmark"
+          href="#top"
+          translate="no"
+          aria-label={`${content.name}, back to top`}
+        >
           {content.name}
         </a>
 
@@ -69,7 +74,9 @@ const Header: React.FC = () => {
       >
         <div className="Header-menuInner container">
           <div className="Header-menuBar">
-            <span className="Header-wordmark">{content.name}</span>
+            <span className="Header-wordmark" translate="no">
+              {content.name}
+            </span>
             <button type="button" className="Header-toggle" onClick={closeMenu}>
               <svg className="Header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M5 5l14 14M19 5L5 19" />

@@ -36,6 +36,12 @@
   letter-spacing: var(--tracking-display);
   text-decoration: none;
   min-width: 0;
+
+  &:is(a):hover {
+    text-decoration: underline;
+    text-decoration-thickness: var(--rule-bar);
+    text-decoration-color: var(--color-accent);
+  }
 }
 
 .Header-nav {
@@ -106,6 +112,7 @@
   border: 0;
   background: var(--color-paper);
   color: var(--color-ink);
+  overscroll-behavior: contain;
 
   &[open] {
     display: flex;
@@ -150,6 +157,11 @@ html:has(.Header-menu[open]) {
   font: var(--display-weight) var(--text-section) / 1.1 var(--font-display);
   letter-spacing: var(--tracking-display);
   text-decoration: none;
+  transition: background-color var(--dur-short) var(--ease-out);
+
+  &:hover {
+    background: var(--color-paper-2);
+  }
 }
 
 .Header-menu .Button {
