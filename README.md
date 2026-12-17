@@ -1,69 +1,91 @@
 # Midwest Trick Taking Con
 
-This is a front-end project built with React and Webpack 5. It serves as a template for creating modern web applications using TypeScript.
+The website for the Midwest Trick Taking Con, the first annual convention for
+trick-taking, climbing and shedding card games — July 23 to 25, 2027, in
+Minneapolis.
 
-## Project Structure
+One page, no backend. It gives people the dates, the venue, the hotel block and
+what happens at the con, and it links out to the registration form. It builds to
+plain static files and is published on Porkbun.
 
-```
-react-webpack-app
-├── public
-│   └── index.html         # Main HTML file
-│   └── images             # images 
-├── src
-│   ├── index.tsx          # Entry point of the React application
-│   ├── App.tsx            # Main App component
-│   ├── components         # Directory for React components
-│   │   └── Header         # Header
-│   ├── styles             # Directory for styles
-│   │   └── index.css      # Global and component-specific styles
-│   └── types              # Directory for TypeScript types
-│       └── globals.d.ts   # Global type declarations
-├── package.json           # Project metadata and dependencies
-├── tsconfig.json          # TypeScript configuration
-├── webpack.config.js      # Webpack configuration
-├── .babelrc               # Babel configuration
-├── .eslintrc.js           # ESLint configuration
-└── .gitignore             # Git ignore file
+React 19 and TypeScript, bundled with Webpack 5. Package manager is yarn
+(classic); Node >= 24.
+
+## Getting started
+
+```bash
+git clone git@github.com:T-martens/Midwest-Trick-Taking-Con.git
+cd Midwest-Trick-Taking-Con
+yarn install
+yarn start          # dev server on http://localhost:3000
 ```
 
-## Getting Started
+| Command | What it does |
+| --- | --- |
+| `yarn start` | Dev server on port 3000 with hot reload |
+| `yarn dev` | Development build in watch mode, no server |
+| `yarn build` | Production build into `dist/` |
+| `yarn lint` | ESLint over `src/` |
+| `yarn test` | Jest |
+| `yarn format` / `yarn format:check` | Prettier over `src/` |
 
-To get started with this project, follow these steps:
+Deploy by uploading the contents of `dist/` to the static host.
 
-1. **Clone the repository:**
-   ```
-   git clone git@github.com:T-martens/Midwest-Trick-Taking-Con.git
-   cd Midwest-Trick-Taking-Con
-   ```
+## Project structure
 
-2. **Install dependencies:**
-   ```
-   yarn install
-   ```
+```
+public/
+  index.html              Page template, meta tags and favicons
+  fonts/                  Self-hosted Gabarito and Manrope
+src/
+  index.tsx               Entry point; loads global styles, then App
+  App.tsx                 Header, main (Hero, About, Activities, Hotel), Footer
+  content.ts              All copy, links and the .ics calendar file
+  content.test.ts         Tests for the calendar generation
+  App.test.tsx            Tests that the page renders and the menu works
+  components/<Name>/      One folder per component, .tsx beside its .scss
+  styles/
+    tokens.css            Design tokens (colour, type, spacing, motion)
+    base.css              Reset, base element styles, responsive token steps
+    index.scss            Shared patterns: .Button, .Link, .Rows, .SectionSplit
+    _media.scss           The single --md breakpoint, at 60rem
+  types/scss.d.ts         Lets TypeScript accept style imports
+test/
+  setup.js                jsdom stubs for matchMedia and <dialog>
+  styleStub.js            Stands in for style imports under Jest
+```
 
-3. **Run the application:**
-   ```
-   yarn start
-   ```
+`DESIGN.md` documents the visual system and the rules behind it. `PRODUCT.md`
+records who the site is for and which facts are settled.
 
-4. **Build the application for production:**
-   ```
-   yarn run build
-   ```
+## Conventions
 
-## Features
+- Class names follow SUIT CSS: `Hero`, `Hero-title`, `Button--primary`.
+- All copy and URLs live in `src/content.ts`. An empty string there means a fact
+  we do not have yet, and the page renders a dashed placeholder instead.
+- One breakpoint, `--md` at 60rem. Resist adding a second.
+- Colours and fonts come from tokens, never literal values in a component.
 
-- React for building user interfaces
-- TypeScript for type safety
-- Webpack 5 for module bundling
-- ESLint for code linting
-- Babel for JavaScript transpilation
-- Suitcss for most of the style specifications
+## Gotcha: generic calls in `.tsx` files
 
-## Contributing
+Tests compile through Babel, while the build uses the TypeScript compiler, and
+the two disagree on one piece of syntax. In a `.tsx` file Babel reads
 
-Contributions are welcome! Please open an issue or submit a pull request for any improvements or bug fixes.
+```ts
+const ref = useRef<HTMLDialogElement>(null); // becomes the boolean `false`
+```
+
+as two comparison operators rather than a type argument, so the value is wrong
+under Jest while working correctly in the browser. Annotate the variable
+instead:
+
+```ts
+const ref: React.RefObject<HTMLDialogElement | null> = useRef(null);
+```
+
+The same applies to `useState<Game[]>([])` and any other generic call. Plain
+`.ts` files are unaffected.
 
 ## License
 
-This project is licensed under the MIT License.
+MIT. See [LICENSE](LICENSE).

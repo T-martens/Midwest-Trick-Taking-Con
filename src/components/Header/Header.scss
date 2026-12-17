@@ -1,0 +1,170 @@
+@use '../../styles/media';
+
+.Header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky-nav);
+  background: var(--color-paper);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.Header-skip:focus-visible {
+  position: fixed;
+  inset-block-start: var(--space-xs);
+  inset-inline-start: var(--space-xs);
+  width: auto;
+  height: auto;
+  clip-path: none;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-paper);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-control);
+  font: 700 var(--text-sm) / 1.55 var(--font-body);
+  text-decoration: none;
+}
+
+.Header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 72px;
+}
+
+.Header-wordmark {
+  font: var(--display-weight) min(var(--text-lg), 4.8vw) / 1.1 var(--font-display);
+  letter-spacing: var(--tracking-display);
+  text-decoration: none;
+  min-width: 0;
+
+  &:is(a):hover {
+    text-decoration: underline;
+    text-decoration-thickness: var(--rule-bar);
+    text-decoration-color: var(--color-accent);
+  }
+}
+
+.Header-nav {
+  display: none;
+  align-items: center;
+  gap: var(--space-xs);
+
+  @media (--md) {
+    display: flex;
+  }
+}
+
+.Header-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  text-decoration: none;
+  transition: background-color var(--dur-short) var(--ease-out);
+
+  &:hover {
+    background: var(--color-paper-2);
+  }
+}
+
+.Header-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: var(--rule-bar) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink);
+  font: 700 var(--text-sm) / 1.25 var(--font-body);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out);
+
+  &:hover {
+    background: var(--color-paper-2);
+  }
+
+  @media (--md) {
+    display: none;
+  }
+}
+
+.Header-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.Header-menu {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  overscroll-behavior: contain;
+
+  &[open] {
+    display: flex;
+  }
+
+  @media (--md) {
+    &[open] {
+      display: none;
+    }
+  }
+}
+
+html:has(.Header-menu[open]) {
+  overflow: hidden;
+}
+
+.Header-menuInner {
+  display: grid;
+  align-content: start;
+  width: 100%;
+  padding-bottom: var(--space-2xl);
+}
+
+.Header-menuBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 72px;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.Header-menuNav {
+  display: grid;
+}
+
+.Header-menuLink {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  font: var(--display-weight) var(--text-section) / 1.1 var(--font-display);
+  letter-spacing: var(--tracking-display);
+  text-decoration: none;
+  transition: background-color var(--dur-short) var(--ease-out);
+
+  &:hover {
+    background: var(--color-paper-2);
+  }
+}
+
+.Header-menu .Button {
+  justify-content: center;
+  margin-top: var(--space-xl);
+}

@@ -1,0 +1,109 @@
+@use '../../styles/media';
+
+.Hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  padding-block: var(--space-xl);
+  background: var(--color-hero-ground);
+  color: var(--color-card-ink);
+
+  @media (--md) {
+    align-content: center;
+    padding-block: var(--space-2xl);
+    min-height: calc(100svh - 72px);
+  }
+}
+
+.Hero-ground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url('/images/logo/logo-a-fan.svg') repeat 0 0 / 64px 64px;
+  opacity: 0.1;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 160px), transparent);
+  pointer-events: none;
+
+  @media (--md) {
+    background-size: 96px 96px;
+  }
+}
+
+.Hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-xl);
+
+  @media (--md) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: var(--space-3xl);
+  }
+}
+
+.Hero-titleLine {
+  display: block;
+}
+
+.Hero-title {
+  max-width: none;
+  font-size: clamp(2.75rem, 6vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-wrap: initial;
+
+  @media (--md) {
+    line-height: 0.9;
+    letter-spacing: var(--tracking-mega);
+  }
+}
+
+.Hero-lead {
+  max-width: 30ch;
+  margin-top: var(--space-lg);
+  color: var(--color-card-ink);
+}
+
+.Hero-card {
+  padding: var(--space-lg);
+  background: var(--color-card);
+  color: var(--color-ink);
+  border: var(--rule-bar) solid var(--color-hero-signal);
+  border-radius: var(--radius-card);
+
+  @media (--md) {
+    padding: var(--space-xl);
+  }
+}
+
+.Hero-facts {
+  display: grid;
+  gap: var(--space-lg);
+  margin: 0;
+
+  dt {
+    font-weight: 700;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.Hero-fact {
+  font: var(--display-weight) var(--text-3xl) / 1.05 var(--font-display);
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.Hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-bar) solid color-mix(in oklch, var(--color-ink) 15%, transparent);
+}

@@ -1,0 +1,20 @@
+@use '../../styles/media';
+
+.About {
+  padding-block: var(--section-gap-s);
+  background: var(--color-paper-2);
+}
+
+.About-title {
+  max-width: 22ch;
+}
+
+.About-body {
+  display: grid;
+  gap: var(--space-lg);
+  color: var(--color-muted);
+}
+
+.About-paragraph {
+  max-width: 58ch;
+}

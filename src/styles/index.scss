@@ -1,0 +1,110 @@
+@use 'media';
+
+.Button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--space-lg);
+  border: var(--rule-bar) solid var(--color-ink);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-ink);
+  font: 700 var(--text-md) / 1.25 var(--font-body);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+
+  &:hover {
+    background: var(--color-paper-2);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.Button--primary {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+
+  &:hover {
+    background: var(--color-accent-2);
+  }
+}
+
+.SectionSplit {
+  display: grid;
+  gap: var(--space-2xl);
+
+  @media (--md) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--gap-columns);
+  }
+}
+
+.Rows {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.Rows-item p {
+  max-width: 58ch;
+}
+
+.Rows-item {
+  display: grid;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  padding-block: var(--space-xl);
+  border-top: var(--rule-hair) solid var(--color-rule);
+
+  &:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  @media (--md) {
+    gap: var(--gap-columns);
+  }
+}
+
+.Rows-item--facts {
+  dt {
+    font-weight: 700;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  dd {
+    margin: 0;
+    font: var(--display-weight) var(--text-title) / 1.2 var(--font-display);
+    letter-spacing: var(--tracking-display);
+    // The `font:` shorthand above resets font-variant, so the Tabular Fact Rule
+    // has to be restated after it, not inherited from the block.
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  dt {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  @media (--md) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  }
+}
+
+.Link {
+  font-weight: 700;
+  text-decoration-thickness: var(--rule-bar);
+  transition: text-decoration-color var(--dur-short) var(--ease-out);
+
+  &:hover {
+    text-decoration-color: var(--color-accent);
+  }
+}
+

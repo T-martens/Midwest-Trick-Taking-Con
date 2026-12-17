@@ -1,4 +1,11 @@
 const path = require('path');
+
+// Root-relative urls in CSS (the self-hosted fonts) are served straight out of
+// public/ by CopyWebpackPlugin, so css-loader must not try to resolve them.
+const cssLoader = {
+  loader: 'css-loader',
+  options: { url: { filter: (url) => !url.startsWith('/') } },
+};
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
@@ -29,13 +36,13 @@ module.exports = (env, argv) => {
         },
         {
           test: /\.css$/,
-          use: [MiniCssExtractPlugin.loader, 'css-loader', 'postcss-loader'],
+          use: [MiniCssExtractPlugin.loader, cssLoader, 'postcss-loader'],
         },
         {
           test: /\.s[ac]ss$/i,
           use: [
             MiniCssExtractPlugin.loader,
-            'css-loader',
+            cssLoader,
             'postcss-loader',
             {
               loader: 'sass-loader',
@@ -49,14 +56,13 @@ module.exports = (env, argv) => {
       ],
     },
     plugins: [
-      // copy public assets (images, manifest, icons) into dist
       new CopyWebpackPlugin({
         patterns: [
           {
             from: path.resolve(__dirname, 'public'),
             to: path.resolve(__dirname, 'dist'),
+            noErrorOnMissing: true,
             globOptions: {
-              // let HtmlWebpackPlugin emit index.html (don't overwrite)
               ignore: ['**/index.html'],
             },
           },
@@ -92,19 +98,10 @@ module.exports = (env, argv) => {
         }),
         new CssMinimizerPlugin(),
       ],
-      splitChunks: {
-        chunks: 'all',
-      },
-      runtimeChunk: 'single',
     },
     devtool: isProd ? 'source-map' : 'eval-cheap-module-source-map',
     devServer: {
-      // serve both the public folder and the generated dist so static assets
-      // in `public/` are available during development
-      static: [
-        { directory: path.resolve(__dirname, 'public') },
-        { directory: path.resolve(__dirname, 'dist') },
-      ],
+      static: { directory: path.resolve(__dirname, 'public') },
       hot: true,
       open: true,
       port: 3000,
