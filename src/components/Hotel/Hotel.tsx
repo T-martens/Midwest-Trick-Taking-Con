@@ -7,14 +7,14 @@ const Fill: React.FC<{ children: string }> = ({ children }) => (
 );
 
 const Hotel: React.FC = () => {
-  const { name, rate, bookBy, shuttle, blockUrl } = content.hotel;
+  const { name, rate, bookBy, blurb, blockUrl } = content.hotel;
 
   return (
     <section className="Hotel" id="travel" aria-labelledby="travel-title">
       <div className="SectionSplit container">
         <div className="Hotel-head">
           <h2 id="travel-title">Where you’ll stay and play</h2>
-          {shuttle && <p className="Hotel-blurb">{shuttle}</p>}
+          {blurb && <p className="Hotel-blurb">{blurb}</p>}
         </div>
 
         <div className="Hotel-stay">

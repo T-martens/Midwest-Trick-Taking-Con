@@ -25,7 +25,8 @@ export const content = {
     name: 'DoubleTree by Hilton Hotel Bloomington - Minneapolis South',
     rate: '$149 per night',
     bookBy: 'July 5, 2027',
-    shuttle: 'The hotel runs a shuttle between MSP airport and the front door.',
+    blurb:
+      'The hotel runs a shuttle between MSP airport and the front door, and there are several restaurants nearby to choose from.',
     blockUrl:
       'https://www.hilton.com/en/attend-my-event/mspbsdt-mat-917c35e6-e70e-4607-8e89-8b841021eed5/',
   },
