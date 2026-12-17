@@ -1,15 +1,9 @@
 @use '../../styles/media';
 
-// "Lattice": the mark is demoted from object to material, tiled tone-on-tone
-// across a navy ground so it becomes the ruled surface the headline is set on.
-// The hero is a sanctioned exception to the Signal Blue, Three Paper and One
-// Dealt Card rules; see DESIGN.md. Nothing below .Hero may reuse this ground.
 .Hero {
   position: relative;
   display: grid;
   align-items: center;
-  // Not --section-gap-s (120px a side): that pushed Register past the fold at
-  // 1280x800 before any artwork was added.
   padding-block: var(--space-xl);
   background: var(--color-hero-ground);
   color: var(--color-card-ink);
@@ -17,8 +11,6 @@
   @media (--md) {
     align-content: center;
     padding-block: var(--space-2xl);
-    // svh, not dvh: dvh re-measures when a mobile toolbar collapses and the
-    // whole composition jumps mid-scroll.
     min-height: calc(100svh - 72px);
   }
 }
@@ -28,11 +20,7 @@
   inset: 0;
   z-index: 0;
   background: url('/images/logo/logo-a-fan.svg') repeat 0 0 / 64px 64px;
-  // 0.1, not higher: the tile carries two white stars, and the lead set over
-  // one of them measured 2.34:1 at 0.16.
   opacity: 0.1;
-  // Thins the tiling out at the foot so the navy meets the paper section below
-  // on a flat edge rather than through a card sliced in half.
   mask-image: linear-gradient(to bottom, #000 calc(100% - 160px), transparent);
   pointer-events: none;
 
@@ -48,8 +36,6 @@
   gap: var(--space-xl);
 
   @media (--md) {
-    // 7fr, not 5fr: the blocked headline needs 5.916em for its longest line, so
-    // at 5fr "Minneapolis" broke mid-word on a wide screen.
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: center;
     gap: var(--space-3xl);
@@ -65,7 +51,7 @@
   font-size: clamp(2.75rem, 6vw, 6.5rem);
   line-height: 0.95;
   letter-spacing: -0.03em;
-  text-wrap: initial; // blocked lines must not be re-balanced
+  text-wrap: initial;
 
   @media (--md) {
     line-height: 0.9;
@@ -76,8 +62,6 @@
 .Hero-lead {
   max-width: 30ch;
   margin-top: var(--space-lg);
-  // card-ink, not the cyan signal: cyan over one of the tiled white stars is
-  // 2.34:1 and fails AA at body size. This is 5.86:1 worst case.
   color: var(--color-card-ink);
 }
 

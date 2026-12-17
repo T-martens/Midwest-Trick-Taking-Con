@@ -8,7 +8,6 @@
   border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
-// Only visible once focused, where it has to escape .visually-hidden's 1px box.
 .Header-skip:focus-visible {
   position: fixed;
   inset-block-start: var(--space-xs);
@@ -33,14 +32,12 @@
 }
 
 .Header-wordmark {
-  // Shrinks below ~417px so it stays one line beside the Menu button down to 320.
   font: var(--display-weight) min(var(--text-lg), 4.8vw) / 1.1 var(--font-display);
   letter-spacing: var(--tracking-display);
   text-decoration: none;
   min-width: 0;
 }
 
-// The inline nav is the desktop affordance; below --md the menu button replaces it.
 .Header-nav {
   display: none;
   align-items: center;
@@ -54,7 +51,7 @@
 .Header-link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px; // WCAG 2.5.8 target size; nav controls get no inline-text exemption
+  min-height: 44px;
   padding: var(--space-xs) var(--space-md);
   border-radius: var(--radius-pill);
   font-weight: 700;
@@ -99,8 +96,6 @@
   stroke-linecap: round;
 }
 
-// Full-screen menu. A <dialog> so the browser supplies Escape, the focus trap
-// and an inert page; the UA sets display on [open], so only that state is styled.
 .Header-menu {
   width: 100%;
   max-width: none;
@@ -123,7 +118,6 @@
   }
 }
 
-// The dialog is a top-layer element, so the page behind it still scrolls.
 html:has(.Header-menu[open]) {
   overflow: hidden;
 }
@@ -140,8 +134,6 @@ html:has(.Header-menu[open]) {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
-  // Matches the sticky header it replaces, and its rule doubles as the top rule
-  // of the first menu link, so the list starts flush against it.
   min-height: 72px;
   border-bottom: var(--rule-hair) solid var(--color-rule);
 }
@@ -150,7 +142,6 @@ html:has(.Header-menu[open]) {
   display: grid;
 }
 
-// Ruled rows, matching how the rest of the page presents a list.
 .Header-menuLink {
   display: flex;
   align-items: center;

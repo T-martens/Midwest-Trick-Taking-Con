@@ -18,8 +18,6 @@ const Header: React.FC = () => {
   const openMenu = () => menu.current?.showModal();
   const closeMenu = useCallback(() => menu.current?.close(), []);
 
-  // The menu is a modal dialog, so it keeps the page inert. Widening past the
-  // breakpoint hides it in CSS, which would leave the page inert and unusable.
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 60rem)');
     const onChange = () => desktop.matches && closeMenu();
@@ -29,8 +27,6 @@ const Header: React.FC = () => {
 
   return (
     <header className="Header">
-      {/* First tab stop on the page: a sticky header with five controls is
-          otherwise retraversed on every anchor jump. */}
       <a className="Header-skip visually-hidden" href="#main">
         Skip to content
       </a>
@@ -69,7 +65,6 @@ const Header: React.FC = () => {
         ref={menu}
         aria-label="Menu"
         onClose={() => setOpen(false)}
-        // showModal() does not fire onOpen, so the expanded state is set here.
         onToggle={(event) => setOpen((event.target as HTMLDialogElement).open)}
       >
         <div className="Header-menuInner container">

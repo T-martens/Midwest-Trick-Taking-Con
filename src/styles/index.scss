@@ -30,16 +30,11 @@
   background: var(--color-accent);
   color: var(--color-accent-ink);
 
-  // The ink border from .Button is kept, not recoloured to the accent: an
-  // accent-on-accent edge measures 1.67:1 against paper, so the control loses
-  // its boundary for a low-vision reader while the fill still carries meaning.
   &:hover {
     background: var(--color-accent-2);
   }
 }
 
-// A section heading beside its content. Shared by About, Activities and Travel so
-// all three start their content on the same vertical line.
 .SectionSplit {
   display: grid;
   gap: var(--space-2xl);
@@ -50,10 +45,6 @@
   }
 }
 
-// The ruled-rows pattern: a hairline above every row but the first, and one
-// vertical rhythm. Shared so the activities and travel sections cannot drift to
-// different densities again. How a row splits stays the section's own business:
-// 1fr/1fr for a title and prose, 2fr/5fr for a label and a value.
 .Rows {
   width: 100%;
   margin: 0;
@@ -61,8 +52,6 @@
   list-style: none;
 }
 
-// Prose inside a row takes the same measure cap as the About section. It only
-// bites below --md, where a row spans the full single column.
 .Rows-item p {
   max-width: 58ch;
 }
@@ -84,8 +73,6 @@
   }
 }
 
-// A label/value facts row. Shared by the Schedule and Hotel sections so two
-// fact lists cannot drift to different splits or different type.
 .Rows-item--facts {
   dt {
     font-weight: 700;
@@ -111,7 +98,6 @@
   }
 }
 
-// Inline text link, shared by the activities, travel and footer sections.
 .Link {
   font-weight: 700;
   text-decoration-thickness: var(--rule-bar);

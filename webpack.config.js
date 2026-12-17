@@ -56,15 +56,13 @@ module.exports = (env, argv) => {
       ],
     },
     plugins: [
-      // copy public assets (images, manifest, icons) into dist
       new CopyWebpackPlugin({
         patterns: [
           {
             from: path.resolve(__dirname, 'public'),
             to: path.resolve(__dirname, 'dist'),
-            noErrorOnMissing: true, // public/ may hold only index.html
+            noErrorOnMissing: true,
             globOptions: {
-              // let HtmlWebpackPlugin emit index.html (don't overwrite)
               ignore: ['**/index.html'],
             },
           },
@@ -100,13 +98,9 @@ module.exports = (env, argv) => {
         }),
         new CssMinimizerPlugin(),
       ],
-      // No code splitting: one page, so a shared vendor chunk has nothing to
-      // share with and only costs extra requests.
     },
     devtool: isProd ? 'source-map' : 'eval-cheap-module-source-map',
     devServer: {
-      // public/ only: serving dist/ too would let a stale production build mask a
-      // file deleted from public/.
       static: { directory: path.resolve(__dirname, 'public') },
       hot: true,
       open: true,

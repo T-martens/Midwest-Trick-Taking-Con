@@ -13,17 +13,11 @@ const Schedule: React.FC = () => (
         {content.schedule.map((day) => (
           <div key={day.date} className="Rows-item Rows-item--facts Schedule-day">
             <dt>
-              {/* Two <time> elements, not one range: <time> has no range syntax,
-                  so a value like "start/end" would simply be ignored. */}
               <time dateTime={day.date}>{day.label}</time>
             </dt>
             <dd>
               <span className="Schedule-hours">
                 <time dateTime={day.open}>{clockTime(day.open)}</time> to{' '}
-                {/* Close time and its day are one unit: split across lines the day
-                    reads as a qualifier on the whole row ("open Saturday morning
-                    too?") instead of on the close. Only this text carries the day
-                    - no screen reader announces dateTime. */}
                 <span className="Schedule-close">
                   <time dateTime={day.close}>{clockTime(day.close)}</time>
                   {crossesMidnight(day) && (

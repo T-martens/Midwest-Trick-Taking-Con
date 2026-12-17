@@ -1,12 +1,10 @@
 #!/usr/bin/env bash
-# Launch, check and stop a private dev server for verification, and screenshot it with headless Chrome.
-# Usage: site.sh launch | doctor | shot <name> <width> <height> [#anchor] | stop
 set -euo pipefail
 ROOT=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
 PORT=${VERIFY_PORT:-3100}
 URL="http://localhost:$PORT"
-RUN="$ROOT/.verify/run"       # pid, log and Chrome profile of the instance this script started
-OUT="$ROOT/.verify/evidence"  # proof artifacts; stop never deletes them
+RUN="$ROOT/.verify/run"
+OUT="$ROOT/.verify/evidence"
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 mkdir -p "$RUN" "$OUT"
 
@@ -63,5 +61,5 @@ stop)
   rm -rf "$RUN"
   echo "evidence kept in $OUT"
   ;;
-*) sed -n 3p "$0"; exit 2 ;;
+*) echo "usage: site.sh launch | doctor | shot <name> <width> <height> [#anchor] | stop"; exit 2 ;;
 esac

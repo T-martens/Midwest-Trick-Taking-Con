@@ -1,8 +1,3 @@
-/* Hallmark · shape: Manifesto · genre: playful · theme: Squeeze (deal 2/3, seed midwest-trick-taking-convention-121e·acf80063·2026-11-30·r0) · job: attend · draw: 36c226
- * hero: Counter · nav: sticky edge-aligned bar carrying Register (swapped from banner over a retracting bar: no scroll script for a five-section page) · footer: letter close · imagery: none · signature: the dates and address dealt onto one navy card on an off-white page
- * posture: restrained · surface: off-white paper, navy ink, light blue signal
- * palette retheme (not a Hallmark run): Squeeze's green and peach replaced with the Minnesota state flag's dark navy and light blue at the user's request; structure, type and spacing unchanged */
-/* Hallmark · pre-emit critique: P3 H4 E4 S4 R5 V4 · weakest: P, an info page argues little; leaned on the dealt navy card and the huge 23 to 25 figure instead of copy */
 :root {
   color-scheme: light;
   --space-2xs: 4px;
@@ -29,7 +24,6 @@
   --gap-columns: 32px;
   --section-gap-s: 120px;
   --z-sticky-nav: 300;
-  /* Minnesota state flag: dark navy and light blue on an off-white page. */
   --color-paper: oklch(97.9% 0.006 271);
   --color-paper-2: oklch(95.3% 0.011 252);
   --color-paper-3: oklch(88% 0.055 232);
@@ -39,7 +33,6 @@
   --color-accent: oklch(81% 0.078 230);
   --color-accent-2: oklch(72% 0.095 235);
   --color-accent-ink: oklch(25.1% 0.092 272);
-  /* Dark enough to clear 3:1 (WCAG 2.2 SC 1.4.11) against paper-3, the deepest band. */
   --color-focus: oklch(53% 0.17 252);
   --color-card: oklch(100% 0 0);
   --color-card-ink: oklch(99% 0.005 250);
@@ -53,8 +46,6 @@
   --tracking-display: -0.025em;
   --display-weight: 800;
 
-  /* Hero-only. Sanctioned exception to the Signal Blue, Three Paper and One
-     Dealt Card rules: these values are legal in .Hero and nowhere else. */
   --color-hero-ground: oklch(30.1% 0.097 255);
   --color-hero-signal: oklch(78.1% 0.114 218);
   --tracking-mega: -0.04em;

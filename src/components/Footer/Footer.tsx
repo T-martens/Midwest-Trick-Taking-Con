@@ -45,7 +45,6 @@ const Footer: React.FC = () => (
       <p className="Footer-signoff">See you at the table.</p>
       <p className="Footer-from">The Midwest Trick Taking Con crew, Minneapolis, July 2027</p>
       <p className="Footer-credit">
-        {/* Decorative: the text beside it already says whose mark this is. */}
         <img
           className="Footer-mark"
           src="/images/logo/logo-a-fan.svg"

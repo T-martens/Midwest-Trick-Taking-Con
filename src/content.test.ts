@@ -1,7 +1,18 @@
-import { calendarHref, content, crossesMidnight, dates, icsDay, icsFile, icsText } from './content';
+import {
+  calendarHref,
+  content,
+  crossesMidnight,
+  dateRange,
+  dates,
+  icsDay,
+  icsFile,
+  icsText,
+} from './content';
 
 test('displayed dates are derived from start and end', () => {
   expect(`${dates.from} to ${dates.to}, ${dates.year}`).toBe('July 23 to 25, 2027');
+  const crossing = dateRange('2027-07-30T16:00:00', '2027-08-01T15:00:00');
+  expect(`${crossing.from} to ${crossing.to}`).toBe('July 30 to August 1');
 });
 
 test('the calendar covers all three days', () => {
@@ -29,8 +40,6 @@ test('the file ends with CRLF and is served as a calendar data URI', () => {
 });
 
 test('every scheduled day runs forwards, including the two nights past midnight', () => {
-  // Dating a 1 AM close to its opening day is the bug this guards: it would
-  // close the room seven hours before it opened.
   expect(content.schedule.map((d) => d.date)).toEqual(['2027-07-23', '2027-07-24', '2027-07-25']);
 
   content.schedule.forEach((day) => {
@@ -42,7 +51,7 @@ test('every scheduled day runs forwards, including the two nights past midnight'
   expect(content.schedule.map((d) => d.close)).toEqual([
     '2027-07-24T01:00',
     '2027-07-25T01:00',
-    '2027-07-25T15:00', // 3 PM, the owner's stated end, not 4
+    '2027-07-25T15:00',
   ]);
 });
 

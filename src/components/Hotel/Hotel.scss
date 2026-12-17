@@ -12,16 +12,11 @@
   align-content: start;
 }
 
-// The address sits in the facts list, so it inherits the row's type rather than
-// carrying its own display scale.
 .Hotel-address {
   font-style: normal;
 }
 
-// Reverts the row's display face for the link alone.
 .Hotel-directions {
-  // Block-level, so it gets no inline-text exemption from WCAG 2.5.8; padded to
-  // the 24px minimum rather than leaning on the spacing exception.
   display: inline-flex;
   align-items: center;
   min-height: 24px;
@@ -46,14 +41,11 @@
   color: var(--color-muted);
 }
 
-// The one fact with a deadline before the event, so it takes the system's
-// display-type-as-data treatment rather than sitting at zip-code weight.
 .Rows-item--facts.Hotel-row--deadline dd {
   font-size: var(--text-3xl);
   line-height: 1.05;
 }
 
-// The only row whose value carries a second line.
 .Rows-item--facts.Hotel-row--address dd {
   display: grid;
   gap: var(--space-2xs);

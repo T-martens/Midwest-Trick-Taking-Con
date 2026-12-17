@@ -4,7 +4,6 @@
   padding-block: var(--section-gap-s);
 }
 
-// Rhythm and rules come from .Rows-item; this section owns only its split.
 .Activities-item {
   p {
     color: var(--color-muted);
@@ -26,22 +25,16 @@
   line-height: 1;
 }
 
-// The photograph spans the whole row rather than sitting in the description
-// column, where at --md it would render at half the width the shelves need to
-// be legible.
 .Activities-media {
   grid-column: 1 / -1;
   min-width: 0;
 }
 
-// --- Library photographs -----------------------------------------------------
-// Photos are surfaces, not controls: card radius, hairline outline, and no
-// shadow, matching the cards fanned behind the hero (The Flat Paper Rule).
 .Library-photo {
   display: block;
   width: 100%;
   height: auto;
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
-  background: var(--color-paper-2); // holds the tint while the bytes land
+  background: var(--color-paper-2);
 }
