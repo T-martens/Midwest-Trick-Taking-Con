@@ -13,7 +13,7 @@ const Hero: React.FC = () => (
           <span className="Hero-titleLine">in Minneapolis</span>
         </h1>
         <p className="lead Hero-lead">
-          The first annual Midwest convention for trick-taking, climbing and shedding card games.
+          The inaugural Midwest convention for trick-taking, climbing and shedding card games.
         </p>
       </div>
 
