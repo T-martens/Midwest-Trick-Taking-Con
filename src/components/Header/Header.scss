@@ -32,6 +32,9 @@
 }
 
 .Header-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
   font: var(--display-weight) min(var(--text-lg), 4.8vw) / 1.1 var(--font-display);
   letter-spacing: var(--tracking-display);
   text-decoration: none;
@@ -42,6 +45,12 @@
     text-decoration-thickness: var(--rule-bar);
     text-decoration-color: var(--color-accent);
   }
+}
+
+.Header-mark {
+  flex: none;
+  width: 40px;
+  height: 40px;
 }
 
 .Header-nav {
