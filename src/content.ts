@@ -26,7 +26,7 @@ export const content = {
     rate: '$149 per night',
     bookBy: 'July 5, 2027',
     blurb:
-      'The hotel runs a shuttle between MSP airport and the front door, and there are several restaurants nearby to choose from.',
+      'The hotel runs a shuttle between MSP airport and the front door. There are several restaurants nearby to choose from.',
     blockUrl:
       'https://www.hilton.com/en/attend-my-event/mspbsdt-mat-917c35e6-e70e-4607-8e89-8b841021eed5/',
   },
@@ -61,11 +61,6 @@ export const content = {
     {
       title: 'Teaching sessions',
       description: 'Sit down with someone who knows the game and learn it in one hand.',
-    },
-    {
-      title: 'Tournaments',
-      description:
-        'Play in tournaments throughout the weekend to prove you’re the best. Formats announced closer to the date.',
     },
   ],
 };
