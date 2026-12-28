@@ -37,6 +37,13 @@ const Header: React.FC = () => {
           translate="no"
           aria-label={`${content.name}, back to top`}
         >
+          <img
+            className="Header-mark"
+            src="/images/logo/logo-a-fan.svg"
+            alt=""
+            width={40}
+            height={40}
+          />
           {content.name}
         </a>
 
@@ -75,6 +82,13 @@ const Header: React.FC = () => {
         <div className="Header-menuInner container">
           <div className="Header-menuBar">
             <span className="Header-wordmark" translate="no">
+              <img
+                className="Header-mark"
+                src="/images/logo/logo-a-fan.svg"
+                alt=""
+                width={40}
+                height={40}
+              />
               {content.name}
             </span>
             <button type="button" className="Header-toggle" onClick={closeMenu}>
