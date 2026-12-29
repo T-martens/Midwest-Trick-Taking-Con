@@ -37,6 +37,7 @@
 
 .SectionSplit {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2xl);
 
   @media (--md) {
@@ -107,4 +108,3 @@
     text-decoration-color: var(--color-accent);
   }
 }
-

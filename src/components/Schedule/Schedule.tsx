@@ -27,7 +27,7 @@ const Schedule: React.FC = () => (
               </span>
               {day.registration && (
                 <p className="Schedule-detail">
-                  Registration opens at{' '}
+                  Check-in opens at{' '}
                   <time dateTime={day.registration}>{clockTime(day.registration)}</time>
                 </p>
               )}

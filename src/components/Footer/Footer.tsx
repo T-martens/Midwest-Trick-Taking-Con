@@ -2,6 +2,9 @@ import React from 'react';
 import { calendarHref, content, dates, linkProps, mailtoHref } from '../../content';
 import './Footer.scss';
 
+// Lets the address break before the @ in a narrow column, not mid-word.
+const [mailbox, mailDomain] = content.contactEmail.split('@');
+
 const Footer: React.FC = () => (
   <footer className="Footer">
     <div className="Footer-inner container">
@@ -29,7 +32,8 @@ const Footer: React.FC = () => (
             <dd>
               {mailtoHref ? (
                 <a className="Link" href={mailtoHref}>
-                  {content.contactEmail}
+                  {mailbox}
+                  <wbr />@{mailDomain}
                 </a>
               ) : (
                 <span className="Footer-fill">Contact to be announced</span>

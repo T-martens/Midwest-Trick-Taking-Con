@@ -9,7 +9,7 @@ what happens at the con, and it links out to the registration form. It builds to
 plain static files and is published on Porkbun.
 
 React 19 and TypeScript, bundled with Webpack 5. Package manager is yarn
-(classic); Node >= 24.
+(classic); Node >= 24.22.3.
 
 ## Getting started
 
@@ -39,7 +39,7 @@ public/
   fonts/                  Self-hosted Gabarito and Manrope
 src/
   index.tsx               Entry point; loads global styles, then App
-  App.tsx                 Header, main (Hero, About, Activities, Hotel), Footer
+  App.tsx                 Header, main (Hero, About, Activities, Schedule, Hotel), Footer
   content.ts              All copy, links and the .ics calendar file
   content.test.ts         Tests for the calendar generation
   App.test.tsx            Tests that the page renders and the menu works
@@ -61,8 +61,8 @@ records who the site is for and which facts are settled.
 ## Conventions
 
 - Class names follow SUIT CSS: `Hero`, `Hero-title`, `Button--primary`.
-- All copy and URLs live in `src/content.ts`. An empty string there means a fact
-  we do not have yet, and the page renders a dashed placeholder instead.
+- Facts and URLs live in `src/content.ts`; headings and the hero copy sit in their
+  components. An empty hotel name, rate or contact email shows a dashed placeholder.
 - One breakpoint, `--md` at 60rem. Resist adding a second.
 - Colours and fonts come from tokens, never literal values in a component.
 
