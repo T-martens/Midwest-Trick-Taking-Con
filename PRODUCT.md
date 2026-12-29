@@ -68,9 +68,9 @@ Scout belongs because it shares the follow-or-pass logic, while an unrelated car
   hardcoded into components.
 - **Badge price: $40.** Confirmed, and not yet recorded in `src/content.ts` or shown anywhere on
   the site.
-- **Registration:** will be a Google Form. The form does not exist yet; `registrationUrl` is empty
-  and the Register control currently falls back to the `#details` anchor on the page. Any design
-  must survive the live-link and no-link-yet states.
+- **Registration:** is a Google Form, linked from `registrationUrl`. If that is ever empty, the
+  Register control falls back to the `#about` anchor on the page. Any design must survive the
+  live-link and no-link-yet states.
 - **Copy is provisional.** Section copy and activity descriptions will be expanded and detailed
   out. Layouts must hold up as text grows, including per-activity descriptions longer than today's
   one-liners.

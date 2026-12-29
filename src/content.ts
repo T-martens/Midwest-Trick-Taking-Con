@@ -19,7 +19,7 @@ export const content = {
   },
   price: '$40 for the weekend',
   contactEmail: 'midwesttricktaking@gmail.com',
-  registrationUrl: '',
+  registrationUrl: 'https://forms.gle/HdGGCMaGNeMxsN3KA',
   logoCredit: { name: 'Zoe Cappallo', url: 'https://cappallo.ca/' },
   hotel: {
     name: 'DoubleTree by Hilton Hotel Bloomington - Minneapolis South',
