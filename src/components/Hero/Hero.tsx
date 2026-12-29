@@ -34,6 +34,7 @@ const Hero: React.FC = () => (
               <dt>Where</dt>
               <dd className="Hero-fact">{content.venue.street}</dd>
               <dd>{content.venue.city}</dd>
+              {content.venue.room && <dd>{content.venue.room}</dd>}
             </div>
             <div>
               <dt>Badge</dt>

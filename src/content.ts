@@ -8,13 +8,14 @@ export const content = {
   venue: {
     street: '7800 Normandale Blvd',
     city: 'Minneapolis, MN 55439',
+    room: 'Plaza 1 room, DoubleTree\u00a0by\u00a0Hilton',
   },
   about: {
     title: 'Trick-taking and its cousins',
     body: [
       'Make local history with the inaugural Midwest Trick-taking Con. Join us for a weekend celebrating the joy of playing trick taking and card shedding games.',
       'Whether you’ve been a fan for years or just getting into the hobby there’s something for you.',
-      'Are you ready to make history? Sign up at the link below.',
+      'Are you ready to make history?',
     ],
   },
   price: '$40 for the weekend',
