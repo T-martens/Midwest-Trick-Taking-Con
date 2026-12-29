@@ -22,10 +22,12 @@
   font-size: var(--text-3xl);
   line-height: 1.05;
   font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: anywhere;
 
   time,
   .Schedule-close {
-    white-space: nowrap;
+    // Moves to the next line whole, and only breaks inside when it is wider than the row.
+    display: inline-block;
   }
 }
 

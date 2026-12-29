@@ -1,7 +1,8 @@
+import { readFileSync } from 'fs';
 import React from 'react';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
-import { content, registerHref } from './content';
+import { calendarHref, content, registerHref } from './content';
 
 test('shows the dates and every Register link goes to registration', () => {
   render(<App />);
@@ -101,5 +102,38 @@ test('the hero carries the mark without putting it in the accessibility tree', (
   expect(hero?.querySelectorAll('img').length).toBe(0);
   expect(hero?.querySelector('#hero-title')?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
     'Three days of trick-taking in Minneapolis'
+  );
+});
+
+test('a shared section link scrolls to that section once the page has rendered', () => {
+  const scrolledTo: string[] = [];
+  const original = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function scrollIntoView() {
+    scrolledTo.push(this.id);
+  };
+  window.location.hash = '#travel';
+
+  try {
+    render(<App />);
+    expect(scrolledTo).toEqual(['travel']);
+  } finally {
+    window.location.hash = '';
+    Element.prototype.scrollIntoView = original;
+  }
+});
+
+test('the calendar button downloads the calendar file', () => {
+  render(<App />);
+  const link = screen.getByRole('link', { name: 'Add to calendar' });
+  expect(link.getAttribute('href')).toBe(calendarHref);
+  expect(link.getAttribute('download')).toMatch(/\.ics$/);
+});
+
+test('the no-JavaScript fallback states the same facts as the page', () => {
+  const html = readFileSync('public/index.html', 'utf8');
+  const fallback = html.slice(html.indexOf('<noscript>'), html.indexOf('</noscript>'));
+  const { street, city } = content.venue;
+  [content.name, `${street}, ${city}`, content.price, registerHref, content.contactEmail].forEach(
+    (fact) => expect(fallback).toContain(fact)
   );
 });

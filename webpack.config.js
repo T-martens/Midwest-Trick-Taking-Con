@@ -60,7 +60,6 @@ module.exports = (env, argv) => {
         patterns: [
           {
             from: path.resolve(__dirname, 'public'),
-            to: path.resolve(__dirname, 'dist'),
             noErrorOnMissing: true,
             globOptions: {
               ignore: ['**/index.html'],
@@ -104,6 +103,7 @@ module.exports = (env, argv) => {
       static: { directory: path.resolve(__dirname, 'public') },
       hot: true,
       open: true,
+      host: 'localhost',
       port: 3000,
     },
   };

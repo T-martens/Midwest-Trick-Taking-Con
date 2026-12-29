@@ -7,6 +7,7 @@
       name="description"
       content="The first annual convention for trick-taking, climbing and shedding card games. July 23 to 25, 2027, in Minneapolis."
     />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content="Midwest Trick Taking Con" />
     <meta
       property="og:description"
@@ -15,6 +16,7 @@
     <meta property="og:image" content="https://midwesttricktaking.com/images/logo/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Midwest Trick Taking Con logo: three fanned cards" />
     <meta property="og:url" content="https://midwesttricktaking.com/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Midwest Trick Taking Con" />
@@ -35,5 +37,20 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Repeats facts from src/content.ts; App.test.tsx checks they still match. -->
+    <noscript>
+      <section class="About">
+        <div class="About-body container">
+          <h1>Midwest Trick Taking Con</h1>
+          <p>
+            The first annual convention for trick-taking, climbing and shedding card games. July 23
+            to 25, 2027.
+          </p>
+          <p>7800 Normandale Blvd, Minneapolis, MN 55439. $40 for the weekend.</p>
+          <p><a href="https://forms.gle/HdGGCMaGNeMxsN3KA">Register</a></p>
+          <p><a href="mailto:midwesttricktaking@gmail.com">midwesttricktaking@gmail.com</a></p>
+        </div>
+      </section>
+    </noscript>
   </body>
 </html>

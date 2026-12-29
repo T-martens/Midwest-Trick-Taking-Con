@@ -63,11 +63,10 @@ Scout belongs because it shares the follow-or-pass logic, while an unrelated car
 
 - Client-only React 19 + TypeScript single-page site, bundled with Webpack 5. No backend, no CMS,
   no database. Anything dynamic has to be a third-party link.
-- **All copy and links live in `src/content.ts`.** An empty string there is a detail that isn't known
-  yet; the page renders a placeholder or omits it. Future work keeps this convention — no copy
-  hardcoded into components.
-- **Badge price: $40.** Confirmed, and not yet recorded in `src/content.ts` or shown anywhere on
-  the site.
+- **Facts and links live in `src/content.ts`.** An empty string there is a detail that isn't known
+  yet; the page renders a placeholder or omits it. Headings and the hero copy sit in their
+  components. Future work keeps facts out of components.
+- **Badge price: $40.** Confirmed. It is `price` in `src/content.ts`, shown in the hero and footer.
 - **Registration:** is a Google Form, linked from `registrationUrl`. If that is ever empty, the
   Register control falls back to the `#about` anchor on the page. Any design must survive the
   live-link and no-link-yet states.
@@ -84,11 +83,9 @@ The name "Midwest Trick Taking Con" is fixed. No required typeface or palette, a
 visual identity to preserve — design is free, and the current look in the repo is a starting point
 rather than an identity to protect.
 
-**A logo mark is in progress.** A "cherry die" mark is being made; `public/index.html` already
-points the favicon, apple-touch-icon and both social preview images at
-`/images/logos/die-without-stem/TC3-Cherry-Die.png`. That file and the rest of `public/images/`
-are not in the repo yet, so those references are expected to 404 until the art lands. Do not
-"fix" them by removing them, and do not substitute a different mark.
+**The logo is the fanned-cards mark** in `public/images/logo/`, designed by Zoe Cappallo. The header,
+hero, footer, favicon, apple-touch-icon and social preview images all use it. Do not substitute a
+different mark.
 
 Voice, as written so far: plain, warm, unhurried, second-person where it helps, no exclamation
 marks, no hype. The footer signs off "See you at the table." from "The Midwest Trick Taking Con
@@ -98,8 +95,7 @@ crew."
 
 - Real: the dates, the venue address, the hotel name/rate/deadline/shuttle, the live Hilton room
   block link, the BGG geeklist URL, the $40 price.
-- In progress, do not substitute or invent: the cherry die logo mark and the contents of
-  `public/images/`.
+- Real: the logo files and the game library photograph in `public/images/`.
 - Does not exist and must not be fabricated: attendance numbers, testimonials, press coverage,
   photographs of the event, sponsor logos, past-year history of any kind. This is year one, run by
   a small crew.

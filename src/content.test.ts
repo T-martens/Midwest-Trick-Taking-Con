@@ -7,6 +7,7 @@ import {
   icsDay,
   icsFile,
   icsText,
+  registerHref,
 } from './content';
 
 test('displayed dates are derived from start and end', () => {
@@ -58,4 +59,14 @@ test('every scheduled day runs forwards, including the two nights past midnight'
 test('registration is a Friday-only fact', () => {
   const withRegistration = content.schedule.filter((d) => 'registration' in d);
   expect(withRegistration.map((d) => d.date)).toEqual(['2027-07-23']);
+});
+
+test('registration and the hotel block point at live https pages', () => {
+  expect(registerHref).toMatch(/^https:\/\//);
+  expect(content.hotel.blockUrl).toMatch(/^https:\/\//);
+});
+
+test('the calendar event carries the identifiers RFC 5545 requires', () => {
+  expect(icsFile).toMatch(/\r\nUID:\S+\r\n/);
+  expect(icsFile).toMatch(/\r\nDTSTAMP:\d{8}T\d{6}Z\r\n/);
 });
