@@ -1,0 +1,63 @@
+@use '../../styles/media';
+
+.Hotel {
+  padding-block: var(--section-gap-s);
+  background: var(--color-paper-3);
+}
+
+.Hotel-head {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+  align-content: start;
+}
+
+.Hotel-address {
+  font-style: normal;
+}
+
+.Hotel-directions {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  letter-spacing: 0;
+}
+
+.Hotel-stay {
+  display: grid;
+  gap: var(--space-xl);
+  justify-items: start;
+  align-content: start;
+}
+
+.Hotel-blurb {
+  max-width: 34ch;
+  color: var(--color-muted);
+}
+
+.Hotel-note {
+  color: var(--color-muted);
+}
+
+.Rows-item--facts.Hotel-row--deadline dd {
+  font-size: var(--text-3xl);
+  line-height: 1.05;
+}
+
+.Rows-item--facts.Hotel-row--address dd {
+  display: grid;
+  gap: var(--space-2xs);
+  justify-items: start;
+}
+
+.Hotel-fill {
+  padding: 0 0.25em;
+  border: var(--rule-hair) dashed color-mix(in oklch, var(--color-muted) 70%, transparent);
+  border-radius: 3px;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0;
+}
