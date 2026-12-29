@@ -8,6 +8,9 @@ on:
 permissions:
   contents: read
 
+# One run at a time per branch, so an older build never publishes over a newer one.
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -25,3 +28,45 @@ jobs:
       - run: yarn lint
       - run: yarn test
       - run: yarn build
+
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          if-no-files-found: error
+
+  # Porkbun serves the release branch as is, so it holds only the built files.
+  # A separate job keeps write access away from the installed packages.
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: ${{ runner.temp }}/dist
+
+      - name: Commit the build to release
+        run: |
+          if git fetch origin release; then
+            git checkout -B release FETCH_HEAD
+          else
+            git checkout --orphan release
+          fi
+          git rm -rfq --ignore-unmatch .
+          cp -R "$RUNNER_TEMP/dist/." .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The built site has not changed."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm "Publish $GITHUB_SHA"
+          git push origin release
