@@ -9,7 +9,7 @@ const Footer: React.FC = () => (
   <footer className="Footer">
     <div className="Footer-inner container">
       <div className="Footer-close">
-        <h2 className="Footer-title">Put it on your calendar.</h2>
+        <h2 className="Footer-title">Put it on your calendar</h2>
         <dl className="Footer-facts">
           <div className="Footer-fact">
             <dt>When</dt>
@@ -46,7 +46,7 @@ const Footer: React.FC = () => (
         </a>
       </div>
 
-      <p className="Footer-signoff">See you at the table.</p>
+      <p className="Footer-signoff">See you at the table</p>
       <p className="Footer-from">The Midwest Trick Taking Con crew, Minneapolis, July 2027</p>
       <p className="Footer-credit">
         <img
