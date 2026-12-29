@@ -29,7 +29,17 @@ yarn start          # dev server on http://localhost:3000
 | `yarn test` | Jest |
 | `yarn format` / `yarn format:check` | Prettier over `src/` |
 
-Deploy by uploading the contents of `dist/` to the static host.
+## Releasing
+
+Merge into `main`. GitHub Actions (`.github/workflows/ci.yml`) runs the checks, builds the
+site and commits the contents of `dist/` to the `release` branch. If a check fails, nothing is
+published.
+
+Porkbun's GitHub Connect should point at `release`, not `main`: it needs the built files, with
+`index.html` at the top level. Never edit `release` by hand, because the next release replaces
+its contents.
+
+To undo a release, revert the change on `main`.
 
 ## Project structure
 
