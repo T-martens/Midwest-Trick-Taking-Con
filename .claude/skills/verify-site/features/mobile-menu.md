@@ -1,7 +1,7 @@
 # Mobile menu
 
 Below 960px the header shows a `Menu` button in place of the links. It opens a modal dialog
-listing the four sections and Register. Choosing a section closes the dialog and jumps there.
+listing the five linked sections and Register. Choosing a section closes the dialog and jumps there.
 
 ## Sub-features
 
@@ -27,7 +27,7 @@ Preconditions:
 - **Open.** `find` "Menu button" and click it. `javascript_tool`
   `[document.querySelector('dialog.Header-menu').open, document.querySelector('.Header-toggle').getAttribute('aria-expanded')]`
   returns `[true, "true"]`. `read_page` shows a dialog named `Menu` with a `Sections` nav holding
-  About, Activities, Schedule and Travel, plus `Register` and `Close`.
+  About, Activities, Schedule, Travel and FAQ, plus `Register` and `Close`.
 - **Jump.** Click `Schedule` in the `Sections` nav. The dialog's `open` is `false`, the hash is
   `#schedule`, and the Schedule heading's top is non-negative and no lower than the header's
   bottom edge.

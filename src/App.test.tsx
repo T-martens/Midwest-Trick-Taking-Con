@@ -25,7 +25,7 @@ test('the mobile menu opens with the sections and Register, and closes on a link
   expect(menu.hasAttribute('open')).toBe(true);
 
   const inMenu = within(menu);
-  ['About', 'Activities', 'Schedule', 'Travel'].forEach((label) =>
+  ['About', 'Activities', 'Schedule', 'Travel', 'FAQ'].forEach((label) =>
     expect(inMenu.getByRole('link', { name: label }).getAttribute('href')).toBe(
       `#${label.toLowerCase()}`
     )
@@ -34,6 +34,39 @@ test('the mobile menu opens with the sections and Register, and closes on a link
 
   fireEvent.click(inMenu.getByRole('link', { name: 'Travel' }));
   expect(menu.hasAttribute('open')).toBe(false);
+});
+
+test('FAQ and Sponsors follow the hotel, and both navs link to the FAQ', () => {
+  const { container } = render(<App />);
+  const ids = [...container.querySelectorAll('main > section')].map((section) => section.id);
+  expect(ids.slice(-3)).toEqual(['travel', 'faq', 'sponsors']);
+  expect(container.querySelectorAll('nav a[href="#faq"]')).toHaveLength(2);
+  content.sponsors.forEach(({ name }) =>
+    expect(within(container.querySelector('#sponsors')!).getByText(name)).toBeTruthy()
+  );
+});
+
+test('the FAQ offers the contact email until it has questions, then lists them', () => {
+  const original = content.faq;
+  try {
+    content.faq = [];
+    const { container, unmount } = render(<App />);
+    const email = within(container.querySelector('#faq')!).getByRole('link');
+    expect(email.getAttribute('href')).toBe(`mailto:${content.contactEmail}`);
+    unmount();
+
+    content.faq = [
+      { question: 'Sample question?', answer: 'Sample answer.' },
+      { question: 'Sample list?', answer: ['First point.', 'Second point.'] },
+    ];
+    const faq = within(render(<App />).container.querySelector('#faq')!);
+    expect(faq.getByRole('heading', { name: 'Sample question?' })).toBeTruthy();
+    expect(faq.getByText('Sample answer.').tagName).toBe('P');
+    expect(faq.getByText('Second point.').tagName).toBe('LI');
+    expect(faq.queryByRole('link')).toBeNull();
+  } finally {
+    content.faq = original;
+  }
 });
 
 test('widening past the breakpoint closes an open menu so the page is not left inert', () => {

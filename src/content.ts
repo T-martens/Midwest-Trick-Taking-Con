@@ -64,6 +64,34 @@ export const content = {
       description: 'Sit down with someone who knows the game and learn it in one hand.',
     },
   ],
+  // A string answer is a paragraph; an array is a bulleted list.
+  faq: [
+    {
+      question: 'What is the code of conduct – and how will it be enforced?',
+      answer: [
+        'All attendee venue guidelines apply.',
+        'The convention planning team reserves the right to remove an attendee for 1) violating any local laws or facility rules, 2) failing to comply with the instructions of convention or hotel staff, 3) endangering the physical or emotional safety of oneself or others, 4) threatening, stealing, cheating, or harassing others [including hate speech], or 5) failing to follow common-sense guidelines for mature conduct.',
+      ],
+    },
+    {
+      question: 'What kind of swag will there be?',
+      answer:
+        'We will be doing giveaways and raffles. Games will be TBD. Also every attendee will receive a custom sheepshead deck, designed by one of our hosts.',
+    },
+    {
+      question: 'Will masks be required? What is the COVID policy?',
+      answer:
+        'We will follow Minnesota policy. There is no mask policy in place at the venue currently.',
+    },
+    {
+      question: 'General notes',
+      answer: [
+        'Attendees are expected to adhere to the venue’s policies and requests of convention hosts. Violation of these rules will result in immediate expulsion from the convention without refund at the discretion of the convention hosts.',
+        'By attending Midwest Trick Taking Con, you acknowledge and agree that photographs and/or video may be taken of you during the event. These images and recordings may be used by Midwest Trick Taking Con organizers for promotional, educational, or other purposes in print and digital media, including but not limited to websites, social media, and marketing materials, without further notice or compensation.',
+      ],
+    },
+  ] as { question: string; answer: string | string[] }[],
+  sponsors: [{ name: 'Twin Cities Cardboard Crew' }],
 };
 
 export const clockTime = (iso: string) =>

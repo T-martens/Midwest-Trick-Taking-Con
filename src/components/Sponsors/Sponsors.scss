@@ -1,0 +1,17 @@
+@use '../../styles/media';
+
+.Sponsors {
+  padding-block: var(--section-gap-s);
+  background: var(--color-paper-2);
+}
+
+.Sponsors-name {
+  font: var(--display-weight) var(--text-title) / 1.2 var(--font-display);
+  letter-spacing: var(--tracking-display);
+  overflow-wrap: anywhere;
+
+  @media (--md) {
+    font-size: var(--text-3xl);
+    line-height: 1.05;
+  }
+}

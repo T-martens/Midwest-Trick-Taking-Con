@@ -5,9 +5,9 @@ description: Drive the Midwest Trick Taking Con website (React single page) in a
 
 # Verify the convention site
 
-The site is one page: header nav, hero, About, Activities, Schedule, Travel (hotel), footer. A
-visitor reads, jumps between sections from the header, opens the mobile menu, follows Register,
-and downloads a calendar file. Nothing is stored server side, so proof is what the page shows and
+The site is one page: header nav, hero, About, Activities, Schedule, Travel (hotel), FAQ,
+Sponsors, footer. A visitor reads, jumps between sections from the header, opens the mobile menu,
+follows Register, and downloads a calendar file. Nothing is stored server side, so proof is what the page shows and
 what its links point at.
 
 Two tools do the driving:
@@ -50,7 +50,8 @@ Open `http://localhost:3100` in the built-in browser (`navigate`). Then:
   `find` matches text on the element's line, so search for the name alone (`Close`, not `Close button`).
   Stable names are the `Main` nav (desktop links), the `Menu` button, the `Menu` dialog, the
   `Sections` nav in that dialog, `Close`, `Register`, `Book the hotel` and `Add to calendar`.
-  Section ids are `#top`, `#about`, `#activities`, `#schedule` and `#travel`.
+  Section ids are `#top`, `#about`, `#activities`, `#schedule`, `#travel`, `#faq` and
+  `#sponsors` (Sponsors has no nav link).
 - **State checks.** Use `javascript_tool` for facts a screenshot can't prove, such as
   `document.querySelector('dialog.Header-menu').open`, `location.hash`, `scrollY`, or an
   element's `getBoundingClientRect()`.
