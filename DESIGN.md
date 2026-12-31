@@ -154,8 +154,8 @@ Rules:
   micro-caps, no all-caps section kickers anywhere in this system.
 - The Asymmetric Column Rule. Two-column sections never split 50/50. Pick a 6/5, 7/5, 5/7, or 4/8
   ratio so the eye has a dominant side. Two sections may share a ratio when they share a pattern —
-  About, Activities, Schedule and Travel all run 4/8 so their content aligns — but a ratio is never
-  chosen at random, and a lone section on its own ratio needs a reason.
+  About, Activities, Schedule, Travel, FAQ and Sponsors all run 4/8 so their content aligns — but a
+  ratio is never chosen at random, and a lone section on its own ratio needs a reason.
 - The One Breakpoint Rule. 60rem is the only breakpoint for layout changes. If a component needs a
   second one, the component is too complicated. The one allowed exception is 40rem, where global
   spacing tokens (gutter and section gaps) step down; nothing changes layout there.
