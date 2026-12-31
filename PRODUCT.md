@@ -74,8 +74,9 @@ Scout belongs because it shares the follow-or-pass logic, while an unrelated car
   out. Layouts must hold up as text grows, including per-activity descriptions longer than today's
   one-liners.
 - **Undecided, do not invent:** attendee capacity, schedule or programming grid, tournament
-  formats and prizes, named guests or teachers, organizer names and roles, sponsors, vendors,
-  food, accessibility provisions on site, refund policy.
+  formats and prizes, named guests or teachers, organizer names and roles, sponsors beyond
+  Twin Cities Cardboard Crew, vendors, food, accessibility provisions on site, refund
+  policy beyond no refund for attendees removed for misconduct.
 
 ## Brand Commitments
 

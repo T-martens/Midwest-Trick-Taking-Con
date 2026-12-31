@@ -7,6 +7,7 @@ const sections = [
   { href: '#activities', label: 'Activities' },
   { href: '#schedule', label: 'Schedule' },
   { href: '#travel', label: 'Travel' },
+  { href: '#faq', label: 'FAQ' },
 ];
 
 const Header: React.FC = () => {

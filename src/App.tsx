@@ -5,6 +5,8 @@ import Activities from './components/Activities/Activities';
 import Schedule from './components/Schedule/Schedule';
 import About from './components/About/About';
 import Hotel from './components/Hotel/Hotel';
+import Faq from './components/Faq/Faq';
+import Sponsors from './components/Sponsors/Sponsors';
 import Footer from './components/Footer/Footer';
 
 const App: React.FC = () => {
@@ -23,6 +25,8 @@ const App: React.FC = () => {
         <Activities />
         <Schedule />
         <Hotel />
+        <Faq />
+        <Sponsors />
       </main>
       <Footer />
     </>
